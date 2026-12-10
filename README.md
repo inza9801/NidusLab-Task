@@ -185,4 +185,24 @@ where applicable, and the chunk metadata needed to trace sources. This
 milestone does not generate natural-language answers, expose an API, or
 calibrate retrieval thresholds.
 
+## Milestone 10 — evidence sufficiency and abstention
+
+The deterministic evidence assessor accepts the question and hybrid candidates,
+checks requested labels, numeric values, both comparison sides, condition
+terms, and all remaining question-specific terms, then resolves selected chunks
+to canonical element IDs.
+Every selected canonical record must exist and have a valid page and section or
+chapter context. It returns sufficiency, verbatim evidence excerpts, missing
+information, selected canonical IDs, and source metadata. Independent supported
+parts can be reported separately; unsupported parts are marked missing, and a
+question with no supported part returns an empty `sources` list.
+
+Initialize `EvidenceSufficiencyValidator` with the retrieval chunk document and
+the canonical element map, then call `assess(question, hybrid_candidates)`.
+
+This is a conservative deterministic safeguard, not a natural-language answer
+generator or a calibrated relevance threshold. It does not use conversation
+history or model knowledge. Answer generation and the frontend remain out of
+scope.
+
 The virtual environment is local and is excluded from Git.
