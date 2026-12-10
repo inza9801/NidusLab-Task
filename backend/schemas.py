@@ -53,3 +53,39 @@ class AskResponse(BaseModel):
 
 class HealthResponse(BaseModel):
     status: Literal["ready"]
+
+
+class ConversationSummary(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    created_at: str = Field(min_length=1)
+    updated_at: str = Field(min_length=1)
+
+
+class ConversationListResponse(BaseModel):
+    conversations: list[ConversationSummary]
+
+
+class ConversationMessage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    role: Literal["user", "assistant"]
+    content: str
+    sources: list[AskSource]
+    created_at: str = Field(min_length=1)
+
+
+class ConversationDetail(ConversationSummary):
+    messages: list[ConversationMessage]
+
+
+class ConversationExchangeResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    conversation_id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    user_message: ConversationMessage
+    assistant_message: ConversationMessage

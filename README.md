@@ -265,8 +265,29 @@ Blank or malformed requests receive HTTP 422. Missing or unavailable indexes,
 retrieval, or local Ollama services receive HTTP 503; invalid answer-model
 output or source metadata receives HTTP 502. Set `STORAGE_DIR`,
 `CHROMA_PERSIST_DIR`, `CHROMA_COLLECTION`, `BM25_CORPUS_PATH`,
-`EMBEDDING_MODEL`, `CHAT_MODEL`, and `OLLAMA_BASE_URL` in the process
-environment to override defaults. This milestone does not add conversation
-history or a frontend.
+`EMBEDDING_MODEL`, `CHAT_MODEL`, `OLLAMA_BASE_URL`, and
+`CHAT_HISTORY_DB_PATH` in the process environment to override defaults.
+
+## Milestone 13 — SQLite conversation history
+
+Conversation history is stored in SQLite at
+`CHAT_HISTORY_DB_PATH` (default `./storage/chat_history.sqlite3`). The database
+is created on first use; it does not rebuild or embed the search indexes.
+
+- `POST /conversations` creates a fresh conversation ID with the title
+  `New Chat`.
+- `GET /conversations` lists conversation summaries.
+- `GET /conversations/{id}` loads a conversation and its messages.
+- `DELETE /conversations/{id}` deletes a conversation and its messages.
+- `POST /conversations/{id}/ask` accepts the same `{"question":"..."}` body as
+  `/ask`, saves the user/assistant exchange and sources, and returns both
+  messages. The first successfully answered question becomes the title
+  (truncated to 80 characters).
+
+The original `POST /ask` request and response contract is unchanged. History
+is stored for continuity and display only: the retrieval and answer pipeline
+receives only the current question and validated PDF evidence, never prior
+conversation messages. A successful answer exchange is saved atomically;
+failed requests do not create partial message pairs.
 
 The virtual environment is local and is excluded from Git.

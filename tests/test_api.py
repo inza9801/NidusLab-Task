@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 
 from ai_engine.answer_generation import AnswerGenerationError
+from backend.conversations import ConversationStore
 from backend.main import create_app
 from backend.schemas import AskRequest, AskSource
 from backend.service import (
@@ -200,6 +201,143 @@ class ApiTests(unittest.TestCase):
             AskSource(section="1.1", page=0, type="text", label="p1")
         with self.assertRaises(ValueError):
             AskSource(section="1.1", page=1, type="image", label="p1")
+
+    def test_conversation_crud_and_ask_persist_messages_without_sending_history(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            database_path = Path(temporary_directory) / "history.sqlite3"
+            service = FakeService()
+            app = create_app(
+                service_loader=lambda: service,
+                conversation_store_loader=lambda: ConversationStore(database_path),
+            )
+
+            with TestClient(app) as client:
+                first = client.post("/conversations")
+                second = client.post("/conversations")
+                self.assertEqual(first.status_code, 201)
+                self.assertEqual(first.json()["title"], "New Chat")
+                self.assertNotEqual(first.json()["id"], second.json()["id"])
+
+                first_id = first.json()["id"]
+                initial = client.get(f"/conversations/{first_id}")
+                self.assertEqual(initial.status_code, 200)
+                self.assertEqual(initial.json()["messages"], [])
+
+                exchange = client.post(
+                    f"/conversations/{first_id}/ask",
+                    json={"question": "What does the book explain?"},
+                )
+                self.assertEqual(exchange.status_code, 200)
+                self.assertEqual(
+                    exchange.json()["user_message"]["role"],
+                    "user",
+                )
+                self.assertEqual(
+                    exchange.json()["assistant_message"]["sources"],
+                    VALID_RESPONSE["sources"],
+                )
+                self.assertEqual(
+                    service.questions,
+                    ["What does the book explain?"],
+                )
+
+                follow_up = client.post(
+                    f"/conversations/{first_id}/ask",
+                    json={"question": "Tell me more."},
+                )
+                self.assertEqual(follow_up.status_code, 200)
+                self.assertEqual(
+                    service.questions,
+                    ["What does the book explain?", "Tell me more."],
+                )
+
+                detail = client.get(f"/conversations/{first_id}")
+                self.assertEqual(detail.status_code, 200)
+                self.assertEqual(detail.json()["title"], "What does the book explain?")
+                self.assertEqual(len(detail.json()["messages"]), 4)
+
+                listed = client.get("/conversations")
+                self.assertEqual(len(listed.json()["conversations"]), 2)
+                deleted = client.delete(f"/conversations/{first_id}")
+                self.assertEqual(deleted.status_code, 204)
+                self.assertEqual(client.get(f"/conversations/{first_id}").status_code, 404)
+
+    def test_conversation_history_survives_api_restart(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            database_path = Path(temporary_directory) / "history.sqlite3"
+            first_app = create_app(
+                service_loader=lambda: FakeService(),
+                conversation_store_loader=lambda: ConversationStore(database_path),
+            )
+            with TestClient(first_app) as client:
+                conversation = client.post("/conversations").json()
+                response = client.post(
+                    f"/conversations/{conversation['id']}/ask",
+                    json={"question": "What is supported?"},
+                )
+                self.assertEqual(response.status_code, 200)
+
+            second_app = create_app(
+                service_loader=lambda: FakeService(),
+                conversation_store_loader=lambda: ConversationStore(database_path),
+            )
+            with TestClient(second_app) as client:
+                loaded = client.get(f"/conversations/{conversation['id']}")
+
+        self.assertEqual(loaded.status_code, 200)
+        self.assertEqual(
+            [message["role"] for message in loaded.json()["messages"]],
+            ["user", "assistant"],
+        )
+
+    def test_missing_conversation_and_failed_answer_do_not_save_messages(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            database_path = Path(temporary_directory) / "history.sqlite3"
+            service = FakeService(error=OllamaUnavailableError("Ollama unavailable"))
+            app = create_app(
+                service_loader=lambda: service,
+                conversation_store_loader=lambda: ConversationStore(database_path),
+            )
+
+            with TestClient(app) as client:
+                missing = client.post(
+                    "/conversations/missing/ask",
+                    json={"question": "What?"},
+                )
+                conversation = client.post("/conversations").json()
+                failed = client.post(
+                    f"/conversations/{conversation['id']}/ask",
+                    json={"question": "What?"},
+                )
+                detail = client.get(f"/conversations/{conversation['id']}")
+
+        self.assertEqual(missing.status_code, 404)
+        self.assertEqual(failed.status_code, 503)
+        self.assertEqual(detail.json()["messages"], [])
+        self.assertEqual(service.questions, ["What?"])
+
+    def test_missing_conversation_is_reported_before_loading_the_answer_service(self):
+        service_loads = []
+
+        def unavailable_service_loader():
+            service_loads.append(True)
+            raise IndexUnavailableError("index unavailable")
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            app = create_app(
+                service_loader=unavailable_service_loader,
+                conversation_store_loader=lambda: ConversationStore(
+                    Path(temporary_directory) / "history.sqlite3"
+                ),
+            )
+            with TestClient(app) as client:
+                response = client.post(
+                    "/conversations/missing/ask",
+                    json={"question": "What?"},
+                )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(service_loads, [])
 
 
 if __name__ == "__main__":
