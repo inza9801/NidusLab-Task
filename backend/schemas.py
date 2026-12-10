@@ -89,3 +89,13 @@ class ConversationExchangeResponse(BaseModel):
     title: str = Field(min_length=1)
     user_message: ConversationMessage
     assistant_message: ConversationMessage
+
+
+class SourceDetailsResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    page: int = Field(ge=1, strict=True)
+    type: Literal["text", "table", "figure", "formula"]
+    label: str = Field(min_length=1)
+    bbox: tuple[float, float, float, float] | None
+    preview_available: bool

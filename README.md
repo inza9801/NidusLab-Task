@@ -290,4 +290,38 @@ receives only the current question and validated PDF evidence, never prior
 conversation messages. A successful answer exchange is saved atomically;
 failed requests do not create partial message pairs.
 
+## Milestone 14 — React chat and PDF source viewer
+
+Start the FastAPI backend in one terminal:
+
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, install the locked frontend dependencies and start Vite:
+
+```powershell
+Set-Location .\frontend
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:5173`. Vite proxies `/api` requests to FastAPI at
+`http://127.0.0.1:8000`; the browser never connects directly to Ollama,
+ChromaDB, or BM25. The three-panel UI includes conversation history, a
+non-streaming chat composer, and a PDF viewer with page, zoom, and rotation
+controls. Selecting a citation navigates to its one-based page, requests
+canonical source details, highlights a supported bounding box, and shows a
+table or figure preview when one exists.
+
+The viewer uses `GET /document` for the source PDF, `GET /source-details` for
+canonical source metadata, and `GET /source-preview` for validated preview
+images. Preview paths are resolved only from the canonical extraction data and
+confined to the extracted table/figure asset folders. Bounding boxes are
+transformed from PyMuPDF page coordinates to PDF coordinates on the backend;
+PDF.js then maps the box through the displayed viewport, including scale and
+rotation.
+
+Run frontend checks from `frontend` with `npm run build` and `npm test`.
+
 The virtual environment is local and is excluded from Git.
