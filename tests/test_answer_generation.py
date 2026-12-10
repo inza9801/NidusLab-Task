@@ -164,6 +164,7 @@ class AnswerGenerationTests(unittest.TestCase):
         self.assertEqual(payload["stream"], False)
         self.assertEqual([item["role"] for item in payload["messages"]], ["system", "user"])
         self.assertIn("Question:", payload["messages"][1]["content"])
+        self.assertIn("allowed_source_ids:", payload["messages"][1]["content"])
         self.assertNotIn("history", payload["messages"][1]["content"].casefold())
 
     def test_insufficient_evidence_returns_exact_abstention_without_model_call(self):
@@ -220,6 +221,39 @@ class AnswerGenerationTests(unittest.TestCase):
                     self.assessment,
                     self.records,
                 )
+
+    def test_unique_supplied_label_resolves_to_its_canonical_source(self):
+        response = {
+            "message": {
+                "content": json.dumps(
+                    {
+                        "answer": "The displayed linear model is on page 15.",
+                        "source_ids": ["3.1.1"],
+                    }
+                )
+            }
+        }
+        with patch(
+            "ai_engine.answer_generation.urllib.request.urlopen",
+            return_value=FakeResponse(response),
+        ):
+            result = answer_question(
+                "What does the book say about the fitted model?",
+                self.assessment,
+                self.records,
+            )
+
+        self.assertEqual(
+            result["sources"],
+            [
+                {
+                    "section": "3.1 The Linear Model",
+                    "page": 15,
+                    "type": "formula",
+                    "label": "3.1.1",
+                }
+            ],
+        )
 
     def test_calculation_is_deterministic_and_cites_formula_and_worked_example(self):
         with patch(

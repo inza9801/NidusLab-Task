@@ -217,9 +217,11 @@ also treated as insufficient for answer generation.
 For supported prose answers, the service sends only the question and validated
 evidence claims/source metadata to the local Ollama `/api/chat` endpoint using
 `CHAT_MODEL` (default `qwen2.5:3b`) and `OLLAMA_BASE_URL`. It requires strict
-JSON with an answer and canonical evidence IDs, rejects malformed output or
-unknown IDs, and derives the returned `section`, one-based `page`, `type`, and
-`label` from canonical records. Conversation history is not accepted or sent.
+JSON with an answer and citations tied to canonical evidence IDs. It resolves
+an exact source label only when that label uniquely identifies one selected
+canonical record; unknown or ambiguous citations are rejected. The returned
+`section`, one-based `page`, `type`, and `label` are derived from canonical
+records. Conversation history is not accepted or sent.
 
 The deterministic calculation registry currently supports only the visually
 verified fitted house-price example linked to Formula 3.1.1. It reads the
@@ -233,7 +235,38 @@ clarifying response; unsupported units are not silently converted.
 The M10 assessor ensures this supported calculation retains its formula and
 worked-example evidence, and treats the question's explicitly unit-mapped
 house area and age as user inputs rather than requiring those values to appear
-in the book. This milestone does not add the `/ask` endpoint, chat history, or
-frontend.
+in the book. Milestone 11 did not add the `/ask` endpoint, chat history, or
+frontend; the endpoint is implemented in Milestone 12 below.
+
+## Milestone 12 — FastAPI `/ask` endpoint
+
+After building the vector and BM25 indexes, start the API from the repository
+root:
+
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+The API lazily opens the existing retrieval files and persistent Chroma
+collection on its first request; it does not build or embed indexes at
+startup. The ordinary JSON endpoint
+accepts `POST /ask` with `{"question":"..."}` and returns an answer plus
+validated sources containing `section`, one-based `page`, `type`, and `label`.
+`GET /health` reports whether the persisted search index can be opened.
+
+Example request:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask `
+  -ContentType "application/json" -Body '{"question":"What is the intercept?"}'
+```
+
+Blank or malformed requests receive HTTP 422. Missing or unavailable indexes,
+retrieval, or local Ollama services receive HTTP 503; invalid answer-model
+output or source metadata receives HTTP 502. Set `STORAGE_DIR`,
+`CHROMA_PERSIST_DIR`, `CHROMA_COLLECTION`, `BM25_CORPUS_PATH`,
+`EMBEDDING_MODEL`, `CHAT_MODEL`, and `OLLAMA_BASE_URL` in the process
+environment to override defaults. This milestone does not add conversation
+history or a frontend.
 
 The virtual environment is local and is excluded from Git.

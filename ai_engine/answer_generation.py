@@ -33,8 +33,9 @@ SYSTEM_PROMPT = (
     "information. Do not invent or alter facts, numbers, formulas, examples, "
     "units, or figure relationships. Do not perform calculations; use only "
     "calculation results explicitly supplied in the evidence packet. Cite "
-    "only supplied evidence IDs in source_ids; do not write inline citation "
-    "markers. If the evidence does not fully support the "
+    "only IDs listed in allowed_source_ids, copied exactly. Do not use a "
+    "section number, figure/formula label, or page number as an ID and do not "
+    "write inline citation markers. If the evidence does not fully support the "
     "answer, return the exact abstention sentence and an empty source_ids array. "
     'Return exactly one JSON object with string "answer" and array-of-string '
     '"source_ids" keys. Do not return citation metadata.'
@@ -250,7 +251,9 @@ def _request_chat_model(
                 "role": "user",
                 "content": (
                     f"Question:\n{question}\n\nValidated evidence packet:\n"
-                    f"{json.dumps(evidence_packet, ensure_ascii=False)}"
+                    f"{json.dumps(evidence_packet, ensure_ascii=False)}\n\n"
+                    "allowed_source_ids:\n"
+                    f"{json.dumps([source['element_id'] for source in evidence_packet['sources']])}"
                 ),
             },
         ],
@@ -285,6 +288,7 @@ def _request_chat_model(
 def _parse_model_answer(
     response_text: str,
     allowed_source_ids: set[str],
+    label_aliases: dict[str, list[str]],
 ) -> tuple[str, list[str]]:
     try:
         result = json.loads(response_text)
@@ -312,13 +316,31 @@ def _parse_model_answer(
         return ABSTENTION_ANSWER, []
     if not source_ids:
         raise AnswerGenerationError("A grounded answer must cite at least one source.")
-    invalid_ids = set(source_ids) - allowed_source_ids
-    if invalid_ids:
+    resolved_ids = []
+    unresolved_references = []
+    for source_id in source_ids:
+        if source_id in allowed_source_ids:
+            resolved_ids.append(source_id)
+            continue
+        matching_ids = label_aliases.get(source_id.casefold(), [])
+        if len(matching_ids) == 1:
+            resolved_ids.append(matching_ids[0])
+        elif matching_ids:
+            raise AnswerGenerationError(
+                f"Ollama cited ambiguous source label {source_id!r}."
+            )
+        else:
+            unresolved_references.append(source_id)
+    if unresolved_references:
         raise AnswerGenerationError(
             "Ollama cited evidence IDs outside the validated packet: "
-            + ", ".join(sorted(invalid_ids))
+            + ", ".join(sorted(unresolved_references))
         )
-    return answer.strip(), source_ids
+    if len(set(resolved_ids)) != len(resolved_ids):
+        raise AnswerGenerationError(
+            "Ollama cited the same canonical source more than once."
+        )
+    return answer.strip(), resolved_ids
 
 
 def answer_question(
@@ -384,6 +406,15 @@ def answer_question(
     answer, source_ids = _parse_model_answer(
         content,
         set(source_map),
+        {
+            source["label"].casefold(): [
+                element_id
+                for element_id, candidate in source_map.items()
+                if candidate["label"].casefold() == source["label"].casefold()
+            ]
+            for source in source_map.values()
+            if source["label"]
+        },
     )
     if answer == ABSTENTION_ANSWER:
         return {"answer": answer, "sources": []}
