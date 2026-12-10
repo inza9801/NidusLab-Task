@@ -133,4 +133,33 @@ context; front matter without chapter context is excluded and reported.
 Token counts are estimates, not model-tokenizer counts. This milestone does
 not create embeddings, ChromaDB, BM25 indexes, API routes, or a frontend.
 
+## Milestone 8 — embeddings and persistent ChromaDB
+
+After Milestone 7 passes validation, build the local ChromaDB index explicitly:
+
+```powershell
+python .\scripts\build_vector_index.py
+```
+
+The command checks the retrieval validation report, embeds chunks with the
+configured Ollama embedding model, stores scalar metadata and chunk text in
+`storage/vector_index/`, writes a manifest, then runs a verification query and
+checks that its results map back to canonical elements. The manifest records
+the source PDF SHA-256, canonical extraction and chunk schema versions,
+embedding model and dimension, and build timestamp. A matching existing index
+is reopened without re-embedding documents. If its inputs changed, the command
+stops and asks for an explicit rebuild:
+
+```powershell
+python .\scripts\build_vector_index.py --rebuild
+```
+
+Configure `EMBEDDING_MODEL`, `OLLAMA_BASE_URL`, `CHROMA_PERSIST_DIR`, and
+`CHROMA_COLLECTION` in the process environment, or override them with the
+corresponding command-line options. The required local Ollama model is
+`nomic-embed-text:v1.5`. The full canonical records remain in
+`storage/extracted/`; Chroma stores only retrieval chunk text, embeddings, and
+scalar metadata. This milestone does not add BM25, answer generation, an API,
+or a frontend.
+
 The virtual environment is local and is excluded from Git.
