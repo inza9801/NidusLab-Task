@@ -77,10 +77,12 @@
           "Define problem -> Collect & clean data",
           "Collect & clean data -> Engineer features",
           "Engineer features -> Train model",
-          "Train model -> Tune hyperparameters",
-          "Tune hyperparameters -> Evaluate on validation set",
-          "Evaluate on validation set -> Final test set check",
-          "Train model -> Deploy & monitor"
+          "Train model -> Evaluate on validation set",
+          "Evaluate on validation set -> Tune hyperparameters",
+          "Tune hyperparameters -> Train model (curved loop back)",
+          "Tune hyperparameters -> Final test set check",
+          "Final test set check -> Deploy & monitor",
+          "Deploy & monitor -> Collect & clean data (dashed, labelled 'new data')"
         ],
         "conditions": [
           "Tune hyperparameters",
@@ -93,21 +95,17 @@
         "outcomes": [
           "Deploy & monitor"
         ],
-        "uncertainties": [
-          "Tune hyperparameters",
-          "Evaluate on validation set",
-          "Final test set check"
-        ]
+        "uncertainties": []
       },
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     },
     {
       "element_id": "figure-2.2.1",
@@ -192,8 +190,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -275,8 +273,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -348,8 +346,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -431,8 +429,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -490,7 +488,8 @@
           "Bias²",
           "Variance",
           "Expected test error",
-          "Irreducible noise"
+          "Irreducible noise",
+          "sweet spot"
         ],
         "branches_edges": [],
         "conditions": [],
@@ -507,16 +506,13 @@
       },
       "raw_vision_response": null,
       "comparison": {
-        "status": "disagreement",
-        "text_tokens_not_reported_by_vision": [
-          "spot",
-          "sweet"
-        ],
-        "description_tokens_not_found_in_text": [],
+        "status": "consistent",
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     },
     {
       "element_id": "figure-4.1.1",
@@ -572,7 +568,9 @@
         "labels": [
           "z",
           "x1",
-          "x2"
+          "x2",
+          "Sigmoid σ(z) = 1/(1 + e−z)",
+          "Logistic regression: P(y = 1 ∣x)"
         ],
         "branches_edges": [
           "sigmoid function",
@@ -595,20 +593,13 @@
       },
       "raw_vision_response": null,
       "comparison": {
-        "status": "disagreement",
-        "text_tokens_not_reported_by_vision": [
-          "ez",
-          "p",
-          "x",
-          "y"
-        ],
-        "description_tokens_not_found_in_text": [
-          "probability"
-        ],
+        "status": "consistent",
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     },
     {
       "element_id": "figure-5.2.1",
@@ -663,7 +654,8 @@
           "Round 2",
           "Round 3",
           "Round 4",
-          "Round 5"
+          "Round 5",
+          "Cross-validation score = average of the five scores"
         ],
         "branches_edges": [],
         "conditions": [],
@@ -682,18 +674,13 @@
       },
       "raw_vision_response": null,
       "comparison": {
-        "status": "disagreement",
-        "text_tokens_not_reported_by_vision": [
-          "average",
-          "crossvalidation",
-          "five",
-          "scores"
-        ],
-        "description_tokens_not_found_in_text": [],
+        "status": "consistent",
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     },
     {
       "element_id": "figure-5.3.1",
@@ -755,17 +742,15 @@
           "Random guess"
         ],
         "outcomes": [
-          "Logistic regression",
-          "k-NN (k=15)",
-          "Random guess"
+          "Logistic regression (AUC=0.86); k-NN (k=15) (AUC=0.95), whose curve lies above the logistic-regression curve; dashed diagonal = Random guess."
         ],
         "uncertainties": []
       },
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -821,7 +806,8 @@
         "components": [],
         "labels": [
           "Training loss",
-          "Validation loss"
+          "Validation loss",
+          "early stop"
         ],
         "branches_edges": [],
         "conditions": [],
@@ -836,18 +822,13 @@
       },
       "raw_vision_response": null,
       "comparison": {
-        "status": "disagreement",
-        "text_tokens_not_reported_by_vision": [
-          "early",
-          "g",
-          "i",
-          "stop"
-        ],
-        "description_tokens_not_found_in_text": [],
+        "status": "consistent",
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     },
     {
       "element_id": "figure-6.1.1",
@@ -915,8 +896,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -976,10 +957,12 @@
           "Debt ratio above 0.45?"
         ],
         "branches_edges": [
-          "no",
-          "yes",
-          "yes",
-          "no"
+          "Income above 40k? --no--> Has guarantor?",
+          "Income above 40k? --yes--> Debt ratio above 0.45?",
+          "Has guarantor? --yes--> Approve",
+          "Has guarantor? --no--> Reject",
+          "Debt ratio above 0.45? --yes--> Reject",
+          "Debt ratio above 0.45? --no--> Approve"
         ],
         "conditions": [
           "Income above 40k?",
@@ -989,17 +972,15 @@
         "axes_units_legend": [],
         "outcomes": [
           "Approve",
-          "Reject",
-          "Reject",
-          "Approve"
+          "Reject"
         ],
         "uncertainties": []
       },
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -1070,8 +1051,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -1153,8 +1134,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -1213,29 +1194,26 @@
           "Hidden 2",
           "Output"
         ],
-        "labels": [
-          "3",
-          "4",
-          "4",
-          "2"
+        "labels": [],
+        "branches_edges": [
+          "Fully connected between consecutive layers."
         ],
-        "branches_edges": [],
         "conditions": [],
         "axes_units_legend": [],
-        "outcomes": [],
-        "uncertainties": [
-          "Numeric-only branch/edge entries were omitted; review the original crop."
-        ]
+        "outcomes": [
+          "Caption states the layer sizes are 3 -> 4 -> 4 -> 2; these counts are not visible labels."
+        ],
+        "uncertainties": []
       },
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     },
     {
       "element_id": "figure-8.2.1",
@@ -1302,8 +1280,8 @@
       "raw_vision_response": null,
       "comparison": {
         "status": "consistent",
-        "text_tokens_not_reported_by_vision": [],
-        "description_tokens_not_found_in_text": [],
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
@@ -1360,36 +1338,29 @@
           "k-means"
         ],
         "labels": [
-          "three clusters"
+          "three clusters",
+          "After 1 iteration",
+          "After 2 iterations",
+          "After 10 iterations"
         ],
         "branches_edges": [],
         "conditions": [],
         "axes_units_legend": [],
         "outcomes": [
-          "crosses mark the centroids after 1, 2 and 10 rounds"
+          "Crosses mark the centroids after 1, 2 and 10 rounds",
+          "Caption states that, starting from a poor position, the centroids quickly migrate to the true groups."
         ],
-        "uncertainties": [
-          "starting from a poor position, they quickly migrate to the true groups"
-        ]
+        "uncertainties": []
       },
       "raw_vision_response": null,
       "comparison": {
-        "status": "disagreement",
-        "text_tokens_not_reported_by_vision": [
-          "iteration",
-          "iterations",
-          "p",
-          "q",
-          "y"
-        ],
-        "description_tokens_not_found_in_text": [
-          "clusters",
-          "three"
-        ],
+        "status": "consistent",
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     },
     {
       "element_id": "figure-9.3.1",
@@ -1441,7 +1412,9 @@
         "components": [],
         "labels": [
           "Principal directions",
-          "Scree plot (8×8 digit images)"
+          "Scree plot (8×8 digit images)",
+          "PC1",
+          "PC2"
         ],
         "branches_edges": [],
         "conditions": [],
@@ -1453,25 +1426,20 @@
         "outcomes": [
           "Explained variance ratio",
           "Cumulative",
-          "Individual"
+          "Individual",
+          "Dotted horizontal reference line at 0.9 on the scree plot."
         ],
         "uncertainties": []
       },
       "raw_vision_response": null,
       "comparison": {
-        "status": "disagreement",
-        "text_tokens_not_reported_by_vision": [
-          "g",
-          "p",
-          "pc1",
-          "pc2",
-          "y"
-        ],
-        "description_tokens_not_found_in_text": [],
+        "status": "consistent",
+        "text_lines_not_supported_by_description_or_caption": [],
+        "description_labels_not_supported_by_text_or_caption": [],
         "text_source": "native_pdf_text"
       },
       "processing_status": "described",
-      "manual_review": true
+      "manual_review": false
     }
   ]
 }

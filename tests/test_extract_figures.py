@@ -1,8 +1,14 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import pymupdf
 
 from scripts.extract_figures import (
+    build_report_from_figure_document,
+    build_report_markdown,
     compare_text_to_description,
     find_figure_region,
     get_caption_context,
@@ -10,6 +16,7 @@ from scripts.extract_figures import (
     needs_ocr,
     omit_numeric_only_edges,
     parse_description,
+    process_figures,
 )
 
 
@@ -73,11 +80,14 @@ class FigureExtractionTests(unittest.TestCase):
         )
         description = parse_description(raw)
         comparison = compare_text_to_description(
-            "Epoch Loss Validation early stop", description
+            "Epoch\nLoss\nValidation early stop", description
         )
 
         self.assertEqual(comparison["status"], "disagreement")
-        self.assertIn("validation", comparison["text_tokens_not_reported_by_vision"])
+        self.assertEqual(
+            comparison["text_lines_not_supported_by_description_or_caption"],
+            ["Validation early stop"],
+        )
 
     def test_text_comparison_normalizes_hyphens_and_checks_all_fields(self) -> None:
         description = parse_description(
@@ -87,11 +97,49 @@ class FigureExtractionTests(unittest.TestCase):
         )
 
         comparison = compare_text_to_description(
-            "Tune hyper- parameters Final test set check Observations 1 2",
+            "Tune hyper- parameters\nFinal test set check\nObservations\n1\n2",
             description,
         )
 
         self.assertEqual(comparison["status"], "consistent")
+
+    def test_text_comparison_uses_phrases_and_caption_context(self) -> None:
+        description = parse_description(
+            '{"components":[],"labels":["early stop","After 10 iterations",'
+            '"Cross-validation score = average of the five scores",'
+            '"three clusters"],"branches_edges":[],"conditions":[],'
+            '"axes_units_legend":[],"outcomes":[],"uncertainties":[]}'
+        )
+
+        comparison = compare_text_to_description(
+            "early stop\nAfter 10 iterations\n"
+            "Cross-validation score = average of the five scores\np\ng",
+            description,
+            "Figure 9.1.1. k-means with three clusters.",
+        )
+
+        self.assertEqual(comparison["status"], "consistent")
+        self.assertEqual(
+            comparison["text_lines_not_supported_by_description_or_caption"], []
+        )
+        self.assertEqual(
+            comparison["description_labels_not_supported_by_text_or_caption"], []
+        )
+
+    def test_text_comparison_preserves_meaningful_numbers(self) -> None:
+        description = parse_description(
+            '{"components":[],"labels":["After 2 iterations"],'
+            '"branches_edges":[],"conditions":[],"axes_units_legend":[],'
+            '"outcomes":[],"uncertainties":[]}'
+        )
+
+        comparison = compare_text_to_description("After 10 iterations", description)
+
+        self.assertEqual(comparison["status"], "disagreement")
+        self.assertEqual(
+            comparison["text_lines_not_supported_by_description_or_caption"],
+            ["After 10 iterations"],
+        )
 
     def test_text_comparison_handles_short_labels_and_superscripts(self) -> None:
         description = parse_description(
@@ -100,7 +148,7 @@ class FigureExtractionTests(unittest.TestCase):
             '"outcomes":[],"uncertainties":[]}'
         )
 
-        comparison = compare_text_to_description("k = 1 Bias2", description)
+        comparison = compare_text_to_description("k = 1\nBias2", description)
 
         self.assertEqual(comparison["status"], "consistent")
 
@@ -165,6 +213,153 @@ class FigureExtractionTests(unittest.TestCase):
         self.assertEqual(figure["section"]["number"], "8.1")
         self.assertEqual(figure["image_path"], "crops/figure_8.1.1_page_39.png")
         self.assertTrue(figure["manual_review"])
+
+    def test_process_figures_retains_raw_vision_response(self) -> None:
+        raw_response = json.dumps(
+            {
+                "components": [],
+                "labels": ["Visible label"],
+                "branches_edges": [],
+                "conditions": [],
+                "axes_units_legend": [],
+                "outcomes": [],
+                "uncertainties": [],
+            }
+        )
+        caption = {
+            "candidate_type": "figure_caption",
+            "element_id": "p0001-n0000",
+            "label": "1.1.1",
+            "text": "Figure 1.1.1. Visible label.",
+            "page_number": 1,
+            "bbox": [20.0, 150.0, 180.0, 170.0],
+            "reading_order": 0,
+        }
+        canonical = {
+            "page_count": 1,
+            "pages": [{"elements": [], "non_text_candidates": [caption]}],
+        }
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            pdf_path = root / "source.pdf"
+            pdf = pymupdf.open()
+            pdf.new_page(width=200, height=200)
+            pdf.save(pdf_path)
+            pdf.close()
+
+            with (
+                patch("scripts.extract_figures.check_ollama_model", return_value=None),
+                patch(
+                    "scripts.extract_figures.find_figure_region",
+                    return_value=(
+                        [20.0, 20.0, 180.0, 120.0],
+                        {"vector_drawing_count": 1, "image_block_count": 0},
+                    ),
+                ),
+                patch(
+                    "scripts.extract_figures.get_caption_context",
+                    return_value={
+                        "chapter": None,
+                        "section": None,
+                        "subsection": None,
+                    },
+                ),
+                patch(
+                    "scripts.extract_figures.extract_region_text",
+                    return_value="Visible label",
+                ),
+                patch(
+                    "scripts.extract_figures.call_vision_model",
+                    return_value=raw_response,
+                ),
+            ):
+                figure_document, _ = process_figures(
+                    pdf_path,
+                    root / "canonical.json",
+                    canonical,
+                    root / "figures",
+                    "http://localhost:11434",
+                    "qwen2.5vl:3b",
+                    None,
+                )
+
+        self.assertEqual(
+            figure_document["figures"][0]["raw_vision_response"], raw_response
+        )
+
+    def test_report_lists_exact_mismatches_and_review_uncertainties(self) -> None:
+        figure_document = {
+            "source_pdf": "Machine_Learning_Essentials.pdf",
+            "page_count": 2,
+            "count": 2,
+            "vision_model": "qwen2.5vl:3b",
+            "figures": [
+                {
+                    "figure_label": "3.4.1",
+                    "page_number": 1,
+                    "processing_status": "described",
+                    "manual_review": True,
+                    "image_path": "crops/figure_3.4.1_page_1.png",
+                    "text_evidence": {
+                        "source": "native_pdf_text",
+                        "status": "available",
+                        "ocr_status": "not_needed",
+                    },
+                    "comparison": {
+                        "status": "disagreement",
+                        "text_source": "native_pdf_text",
+                        "text_lines_not_supported_by_description_or_caption": [
+                            "sweet spot"
+                        ],
+                        "description_labels_not_supported_by_text_or_caption": [],
+                    },
+                    "description": {"uncertainties": []},
+                },
+                {
+                    "figure_label": "8.1.1",
+                    "page_number": 2,
+                    "processing_status": "described",
+                    "manual_review": True,
+                    "image_path": "crops/figure_8.1.1_page_2.png",
+                    "text_evidence": {
+                        "source": "native_pdf_text",
+                        "status": "available",
+                        "ocr_status": "not_needed",
+                    },
+                    "comparison": {
+                        "status": "consistent",
+                        "text_source": "native_pdf_text",
+                        "text_lines_not_supported_by_description_or_caption": [],
+                        "description_labels_not_supported_by_text_or_caption": [],
+                    },
+                    "description": {
+                        "uncertainties": [
+                            "Numeric-only branch/edge entries were omitted; "
+                            "review the original crop."
+                        ]
+                    },
+                },
+            ],
+        }
+
+        report = build_report_from_figure_document(figure_document)
+        markdown = build_report_markdown(report)
+
+        self.assertIn(
+            "PDF-text lines not supported by the description or caption: "
+            "`sweet spot`.",
+            markdown,
+        )
+        self.assertIn(
+            "Vision uncertainty / validation note: Numeric-only branch/edge "
+            "entries were omitted",
+            markdown,
+        )
+        self.assertIn(
+            "not proof that the description is visually wrong", markdown
+        )
+        self.assertEqual(report["manual_review_count"], 2)
 
 
 if __name__ == "__main__":

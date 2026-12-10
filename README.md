@@ -64,26 +64,32 @@ table caption.
 ## Milestone 5 — figure extraction
 
 After Milestone 3 has generated `canonical_text.json`, extract caption-linked
-figure crops and local visual descriptions:
+figure crops and model-assisted figure records:
 
 ```powershell
 python .\scripts\extract_figures.py
 ```
 
 The script uses page vector/image geometry and figure captions to select crop
-regions; it sends one crop at a time to the configured Ollama vision model.
-Set `OLLAMA_BASE_URL` and `VISION_MODEL` in the process environment or override
-them with `--ollama-url` and `--vision-model`. Tesseract is invoked only when
-native PDF text in a figure crop is insufficient; set `TESSERACT_CMD` or pass
-`--tesseract` if the executable is not on `PATH`.
+regions; it sends one crop at a time, with its caption, to the configured local
+Ollama vision model. Native PDF/OCR text is not part of the model prompt; it is
+used afterward for phrase comparison. Set `OLLAMA_BASE_URL` and `VISION_MODEL`
+in the process environment or override them with `--ollama-url` and
+`--vision-model`. Tesseract is invoked only when native PDF text in a figure
+crop is insufficient; set `TESSERACT_CMD` or pass `--tesseract` if the
+executable is not on `PATH`.
 
 Canonical figure records are written to
 `storage/extracted/figures/figure_elements.json`, with processing status and
 failures in `figure_processing_report.md` and image crops in `crops/`. OCR/text
-evidence and the single structured vision description remain together in each
-figure record; no duplicate OCR or description chunks are created. Figures
-with missing text, model disagreement, or stated uncertainty are flagged for
-manual review.
+evidence and the structured description remain together in each figure record;
+new runs also retain the raw model response in `raw_vision_response`. Earlier
+records have `raw_vision_response: null`: the prior script version discarded
+the response after parsing, so those raw strings cannot be recovered. The
+phrase comparison is heuristic and uses the caption as context; it is not proof
+that a description is correct. Human-verified corrections to selected figure
+records are documented in `AI_USAGE.md`. Figures with unresolved comparison,
+text, or description issues remain flagged for manual review.
 
 ## Milestone 6 — formulas and worked examples
 
@@ -104,5 +110,27 @@ kept as examples without deriving one. The page 26 example is read from the
 canonical non-text candidates as it was classified as ruled-table content.
 Equation transcriptions were visually reviewed; this milestone does not execute
 formulas or build retrieval, an API, or a frontend.
+
+## Milestone 7 — canonical validation and retrieval chunks
+
+After Milestones 3–6 have generated their canonical JSON, validate the records
+and build retrieval chunks:
+
+```powershell
+python .\scripts\create_retrieval_chunks.py
+```
+
+The script writes `storage/extracted/retrieval/chunks.json` and
+`storage/extracted/retrieval/validation_report.json`. Text is grouped within a
+subsection at an approximate 500-token target; complete tables remain atomic,
+and formula records keep their definitions, conditions, and linked examples
+together. Only figures without review flags are included. Text overlapping
+table or figure regions, and formula source text represented in formula chunks,
+is not duplicated as separate text. Chapter-opening text without a numbered
+section uses its existing chapter heading as explicitly marked chapter-level
+context; front matter without chapter context is excluded and reported.
+
+Token counts are estimates, not model-tokenizer counts. This milestone does
+not create embeddings, ChromaDB, BM25 indexes, API routes, or a frontend.
 
 The virtual environment is local and is excluded from Git.

@@ -38,26 +38,6 @@ DESCRIPTION_FIELDS = (
     "uncertainties",
 )
 WORD_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
-IGNORED_COMPARISON_WORDS = {
-    "a",
-    "an",
-    "and",
-    "are",
-    "as",
-    "at",
-    "by",
-    "for",
-    "from",
-    "in",
-    "is",
-    "it",
-    "of",
-    "on",
-    "or",
-    "the",
-    "to",
-    "with",
-}
 
 
 def rounded_bbox(bbox: Any) -> list[float]:
@@ -370,43 +350,77 @@ def omit_numeric_only_edges(description: dict[str, list[str]]) -> list[str]:
     return invalid_edges
 
 
-def compare_text_to_description(
-    text: str, description: dict[str, list[str]]
-) -> dict[str, Any]:
-    def tokens(value: str) -> set[str]:
-        value = value.replace("²", "2")
-        normalized = re.sub(
-            r"(?<=[a-z])[-\u2010-\u2015\u2212]\s*(?=[a-z])",
-            "",
-            value.casefold(),
-        )
-        return {
-            token
-            for token in WORD_RE.findall(normalized)
-            if not token.isdigit()
-            and token not in IGNORED_COMPARISON_WORDS
-        }
-
-    text_tokens = tokens(text)
-    description_text = " ".join(
-        value for field in DESCRIPTION_FIELDS for value in description[field]
+def _comparison_phrase(value: str) -> str:
+    normalized = value.replace("²", "2").casefold()
+    normalized = re.sub(
+        r"(?<=[a-z])[-\u2010-\u2015\u2212]\s*(?=[a-z])",
+        "",
+        normalized,
     )
-    description_tokens = tokens(description_text)
-    label_text = " ".join(description["labels"] + description["axes_units_legend"])
-    label_tokens = tokens(label_text)
-    missing_tokens = sorted(text_tokens - description_tokens)
-    extra_tokens = sorted(label_tokens - text_tokens)
+    tokens = WORD_RE.findall(normalized)
+    if not any(len(token) > 1 and not token.isdigit() for token in tokens):
+        return ""
+    return " ".join(token for token in tokens if len(token) > 1 or token.isdigit())
+
+
+def _contains_comparison_phrase(phrase: str, corpus: str) -> bool:
+    return f" {phrase} " in f" {corpus} "
+
+
+def compare_text_to_description(
+    text: str,
+    description: dict[str, list[str]],
+    caption: str = "",
+) -> dict[str, Any]:
+    unwrapped_text = re.sub(
+        r"(?<=[a-z])[-\u2010-\u2015\u2212]\s*\n\s*(?=[a-z])",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text_lines = []
+    for line in unwrapped_text.splitlines():
+        normalized = _comparison_phrase(line)
+        if normalized:
+            text_lines.append((line.strip(), normalized))
+
+    description_values = [
+        value for field in DESCRIPTION_FIELDS for value in description[field]
+    ]
+    description_phrases = [
+        phrase
+        for phrase in (_comparison_phrase(value) for value in description_values)
+        if phrase
+    ]
+    caption_phrase = _comparison_phrase(caption)
+    description_corpus = " ".join(description_phrases + [caption_phrase])
+    text_corpus = " ".join(
+        phrase for _, phrase in text_lines
+    ) + " " + caption_phrase
+
+    missing_lines = [
+        original
+        for original, phrase in text_lines
+        if not _contains_comparison_phrase(phrase, description_corpus)
+    ]
+    extra_labels = []
+    for label in description["labels"] + description["axes_units_legend"]:
+        phrase = _comparison_phrase(label)
+        if phrase and not _contains_comparison_phrase(phrase, text_corpus):
+            extra_labels.append(label)
+
+    description_text = " ".join(description_values)
     has_replacement_character = "\ufffd" in text or "\ufffd" in description_text
-    if not text_tokens or has_replacement_character:
+    if not text.strip() or has_replacement_character:
         status = "unreadable"
-    elif missing_tokens or extra_tokens:
+    elif missing_lines or extra_labels:
         status = "disagreement"
     else:
         status = "consistent"
     return {
         "status": status,
-        "text_tokens_not_reported_by_vision": missing_tokens,
-        "description_tokens_not_found_in_text": extra_tokens,
+        "text_lines_not_supported_by_description_or_caption": missing_lines,
+        "description_labels_not_supported_by_text_or_caption": extra_labels,
     }
 
 
@@ -448,6 +462,101 @@ def make_figure_element(
         "comparison": comparison,
         "processing_status": processing_status,
         "manual_review": manual_review,
+    }
+
+
+def _report_figure(item: dict[str, Any]) -> dict[str, Any]:
+    comparison = item.get("comparison", {})
+    description = item.get("description") or {}
+    text_evidence = item.get("text_evidence", {})
+    return {
+        "figure_label": item["figure_label"],
+        "page_number": item["page_number"],
+        "processing_status": item["processing_status"],
+        "comparison_status": comparison.get("status", "unavailable"),
+        "manual_review": item["manual_review"],
+        "image_path": item.get("image_path"),
+        "text_source": comparison.get(
+            "text_source", text_evidence.get("source", "unknown")
+        ),
+        "text_evidence_status": text_evidence.get("status", "unknown"),
+        "text_lines_not_supported_by_description_or_caption": comparison.get(
+            "text_lines_not_supported_by_description_or_caption", []
+        ),
+        "description_labels_not_supported_by_text_or_caption": comparison.get(
+            "description_labels_not_supported_by_text_or_caption", []
+        ),
+        "uncertainties": description.get("uncertainties", []),
+    }
+
+
+def build_report_from_figure_document(
+    figure_document: dict[str, Any],
+    failures: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    figures = [_report_figure(item) for item in figure_document["figures"]]
+    ocr_statuses = [
+        item.get("text_evidence", {}).get("ocr_status", "not_needed")
+        for item in figure_document["figures"]
+    ]
+    if failures is None:
+        failures = []
+        for figure in figures:
+            if figure["comparison_status"] in ("disagreement", "unreadable"):
+                failures.append(
+                    {
+                        "figure_label": figure["figure_label"],
+                        "page_number": figure["page_number"],
+                        "stage": "text_comparison",
+                        "error": figure["comparison_status"],
+                    }
+                )
+            if any(
+                "Numeric-only branch/edge entries were omitted" in note
+                for note in figure["uncertainties"]
+            ):
+                failures.append(
+                    {
+                        "figure_label": figure["figure_label"],
+                        "page_number": figure["page_number"],
+                        "stage": "description_validation",
+                        "error": (
+                            "Numeric-only branch/edge entries were omitted; "
+                            "review the original crop."
+                        ),
+                    }
+                )
+
+    return {
+        "source_pdf": figure_document["source_pdf"],
+        "pages_scanned": figure_document["page_count"],
+        "figure_caption_count": figure_document["count"],
+        "figure_count": len(figures),
+        "vision_model": figure_document["vision_model"],
+        "vision_success_count": sum(
+            item["processing_status"] == "described"
+            for item in figure_document["figures"]
+        ),
+        "ocr_attempt_count": sum(
+            status in ("attempted", "completed", "failed", "unreadable")
+            for status in ocr_statuses
+        ),
+        "ocr_failure_count": sum(
+            status in ("unavailable", "failed", "unreadable")
+            for status in ocr_statuses
+        ),
+        "manual_review_count": sum(item["manual_review"] for item in figures),
+        "raw_response_missing_count": sum(
+            item.get("raw_vision_response") is None
+            for item in figure_document["figures"]
+        ),
+        "figures": figures,
+        "failures": failures,
+        "limitations": [
+            "Vector clusters are associated with captions by page geometry; verify each stored crop before relying on its description.",
+            "PDF text-layer extraction is preferred over OCR when figure labels are selectable; Tesseract is attempted only when native text is insufficient.",
+            "Vision descriptions are grounded to the crop and should be manually reviewed when text disagreement, unreadable content, or uncertainty is flagged.",
+        ],
     }
 
 
@@ -606,11 +715,12 @@ def process_figures(
                                 ),
                             }
                         )
-                    comparison = compare_text_to_description(text, description)
+                    comparison = compare_text_to_description(
+                        text, description, caption["text"]
+                    )
                     comparison["text_source"] = text_source
                     processing_status = "described"
                     vision_success_count += 1
-                    raw_response = None
                     if comparison["status"] in ("disagreement", "unreadable"):
                         failures.append(
                             {
@@ -668,34 +778,9 @@ def process_figures(
         "vision_model": model_name,
         "figures": inventory,
     }
-    report = {
-        "source_pdf": str(pdf_path.resolve()),
-        "pages_scanned": canonical["page_count"],
-        "figure_caption_count": len(figures),
-        "figure_count": len(inventory),
-        "vision_model": model_name,
-        "vision_success_count": vision_success_count,
-        "ocr_attempt_count": ocr_attempt_count,
-        "ocr_failure_count": ocr_failure_count,
-        "manual_review_count": sum(item["manual_review"] for item in inventory),
-        "figures": [
-            {
-                "figure_label": item["figure_label"],
-                "page_number": item["page_number"],
-                "processing_status": item["processing_status"],
-                "comparison_status": item["comparison"]["status"],
-                "manual_review": item["manual_review"],
-                "image_path": item["image_path"],
-            }
-            for item in inventory
-        ],
-        "failures": failures,
-        "limitations": [
-            "Vector clusters are associated with captions by page geometry; verify each stored crop before relying on its description.",
-            "PDF text-layer extraction is preferred over OCR when figure labels are selectable; Tesseract is attempted only when native text is insufficient.",
-            "Vision descriptions are grounded to the crop and should be manually reviewed when text disagreement, unreadable content, or uncertainty is flagged.",
-        ],
-    }
+    report = build_report_from_figure_document(figure_document, failures)
+    report["ocr_attempt_count"] = ocr_attempt_count
+    report["ocr_failure_count"] = ocr_failure_count
     return figure_document, report
 
 
@@ -706,12 +791,15 @@ def build_report_markdown(report: dict[str, Any]) -> str:
         f"- PDF pages scanned: {report['pages_scanned']}",
         f"- Captioned figures inventoried: {report['figure_caption_count']}",
         f"- Vision model: `{report['vision_model']}`",
-        f"- Vision descriptions completed: {report['vision_success_count']}",
+        f"- Records marked described: {report['vision_success_count']}",
+        f"- Records with raw model response stored: "
+        f"{report['figure_count'] - report['raw_response_missing_count']} "
+        f"of {report['figure_count']}",
         f"- Tesseract OCR attempts: {report['ocr_attempt_count']}",
         f"- OCR failures: {report['ocr_failure_count']}",
         f"- Figures flagged for manual review: {report['manual_review_count']}",
         "",
-        "| Figure | Page | Processing | Text comparison | Manual review | Crop |",
+        "| Figure | Page | Processing | Phrase comparison | Manual review | Crop |",
         "| --- | ---: | --- | --- | --- | --- |",
     ]
     for figure in report["figures"]:
@@ -729,9 +817,65 @@ def build_report_markdown(report: dict[str, Any]) -> str:
                 f"- Figure {failure['figure_label']} (page {failure['page_number']}), "
                 f"{failure['stage']}: {failure['error']}"
             )
+    reviewed_figures = [
+        figure for figure in report["figures"] if figure["manual_review"]
+    ]
+    if reviewed_figures:
+        lines.extend(
+            [
+                "",
+                "## Manual-review details",
+                "",
+                "Phrase-comparison differences are review signals, not proof that "
+                "the description is visually wrong. Differences can come from "
+                "math notation, PDF/OCR extraction, normalization, or paraphrasing.",
+            ]
+        )
+        for figure in reviewed_figures:
+            crop = figure.get("image_path") or ""
+            crop_link = f" ([open crop]({crop}))" if crop else ""
+            lines.extend(
+                [
+                    "",
+                    f"### Figure {figure['figure_label']} "
+                    f"(page {figure['page_number']}){crop_link}",
+                ]
+            )
+            if figure["comparison_status"] in ("disagreement", "unreadable"):
+                lines.extend(
+                    [
+                        f"- Text source: `{figure['text_source']}` "
+                        f"({figure['text_evidence_status']}).",
+                        "- PDF-text lines not supported by the description or caption: "
+                        + _format_report_tokens(
+                            figure["text_lines_not_supported_by_description_or_caption"]
+                        )
+                        + ".",
+                        "- Description labels/axes not supported by PDF text or caption: "
+                        + _format_report_tokens(
+                            figure["description_labels_not_supported_by_text_or_caption"]
+                        )
+                        + ".",
+                    ]
+                )
+            for uncertainty in figure["uncertainties"]:
+                lines.append(f"- Vision uncertainty / validation note: {uncertainty}")
+            if (
+                figure["comparison_status"] not in ("disagreement", "unreadable")
+                and not figure["uncertainties"]
+            ):
+                lines.append(
+                    f"- Review reason: processing status "
+                    f"`{figure['processing_status']}`; text evidence status "
+                    f"`{figure['text_evidence_status']}`."
+                )
     lines.extend(["", "## Limitations", ""])
     lines.extend(f"- {item}" for item in report["limitations"])
     return "\n".join(lines) + "\n"
+
+
+def _format_report_tokens(tokens: list[str]) -> str:
+    return ", ".join(f"`{token}`" for token in tokens) if tokens else "none"
 
 
 def main() -> None:
