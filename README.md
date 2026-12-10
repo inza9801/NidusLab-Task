@@ -205,4 +205,35 @@ generator or a calibrated relevance threshold. It does not use conversation
 history or model knowledge. Answer generation and the frontend remain out of
 scope.
 
+## Milestone 11 — grounded answers and deterministic calculation
+
+`ai_engine.answer_generation.answer_question` accepts the question, an M10
+evidence assessment, and the canonical element map. It abstains before any
+model request when M10 reports insufficient evidence. The exact response is
+`I don't know. The provided book does not contain sufficient information to answer this.`
+with an empty `sources` array. Partially supported multi-part assessments are
+also treated as insufficient for answer generation.
+
+For supported prose answers, the service sends only the question and validated
+evidence claims/source metadata to the local Ollama `/api/chat` endpoint using
+`CHAT_MODEL` (default `qwen2.5:3b`) and `OLLAMA_BASE_URL`. It requires strict
+JSON with an answer and canonical evidence IDs, rejects malformed output or
+unknown IDs, and derives the returned `section`, one-based `page`, `type`, and
+`label` from canonical records. Conversation history is not accepted or sent.
+
+The deterministic calculation registry currently supports only the visually
+verified fitted house-price example linked to Formula 3.1.1. It reads the
+intercept and area/age weights from that canonical worked example, requires
+area in square metres and age in years, and calculates with `Decimal`. The
+result includes the substitution and cites both the formula and worked-example
+pages. Other calculations are not delegated to the language model and abstain
+until separately reviewed and implemented. Missing user inputs produce a
+clarifying response; unsupported units are not silently converted.
+
+The M10 assessor ensures this supported calculation retains its formula and
+worked-example evidence, and treats the question's explicitly unit-mapped
+house area and age as user inputs rather than requiring those values to appear
+in the book. This milestone does not add the `/ask` endpoint, chat history, or
+frontend.
+
 The virtual environment is local and is excluded from Git.

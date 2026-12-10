@@ -36,9 +36,63 @@ class EvidenceSufficiencyTests(unittest.TestCase):
                 "source_table_ids": [],
             },
         }
+        self.formula_chunk = {
+            "element_id": "formula-3.1.1",
+            "type": "formula",
+            "label": "3.1.1",
+            "section": {"number": "3.1", "title": "The Linear Model"},
+            "page_number": 15,
+            "content": (
+                "The linear model predicts a house price from area and age. "
+                "The intercept is added to each feature multiplied by its weight. "
+                "Area is measured in square metres and age in years."
+            ),
+            "source_linkage": {
+                "source_element_ids": [
+                    "p0015-e0007",
+                    "p0016-e0011",
+                    "p0016-e0012",
+                ],
+                "source_table_ids": [],
+            },
+        }
         self.chunks_document = {
             "page_count": 48,
-            "chunks": [self.figure_chunk, self.table_chunk],
+            "chunks": [self.figure_chunk, self.table_chunk, self.formula_chunk],
+        }
+        self.formula_record = {
+            "element_id": "formula-3.1.1",
+            "formula_label": "3.1.1",
+            "formula_text": "predicted value = intercept + weight × feature",
+            "transcription_status": "visually_verified",
+            "manual_review_required": False,
+            "page_number": 15,
+            "section": {"number": "3.1", "title": "The Linear Model"},
+            "variable_definitions": [
+                {"symbol": "intercept", "definition": "Constant prediction."},
+                {"symbol": "weight", "definition": "Change per feature unit."},
+                {"symbol": "feature", "definition": "Input variable."},
+            ],
+            "conditions_assumptions": [
+                {
+                    "statement": (
+                        "The displayed equation is the single-feature form; "
+                        "multiple features extend it to a plane or hyperplane."
+                    )
+                }
+            ],
+            "worked_examples": [
+                {
+                    "element_id": "worked-example-reading-fitted-model",
+                    "source_element_ids": ["p0016-e0011", "p0016-e0012"],
+                    "values": [
+                        {"label": "Intercept", "value": "40 thousand dollars"},
+                        {"label": "Area weight", "value": "2.1 per square metre"},
+                        {"label": "Age weight", "value": "−1.5 per year"},
+                    ],
+                }
+            ],
+            "source_element_ids": ["p0015-e0007"],
         }
         self.canonical_elements = {
             "figure-7.1.1": {
@@ -67,11 +121,31 @@ class EvidenceSufficiencyTests(unittest.TestCase):
                 "section": {"number": "5.3", "title": "Classification Metrics"},
                 "text": "Table 5.3.1.",
             },
+            "formula-3.1.1": self.formula_record,
+            "p0015-e0007": {
+                "element_id": "p0015-e0007",
+                "page_number": 15,
+                "section": {"number": "3.1", "title": "The Linear Model"},
+                "text": "The displayed formula.",
+            },
+            "p0016-e0011": {
+                "element_id": "p0016-e0011",
+                "page_number": 16,
+                "section": {"number": "3.2", "title": "Fitting by Least Squares"},
+                "text": "The fitted house-price model.",
+            },
+            "p0016-e0012": {
+                "element_id": "p0016-e0012",
+                "page_number": 16,
+                "section": {"number": "3.2", "title": "Fitting by Least Squares"},
+                "text": "The worked numerical example.",
+            },
         }
         self.document_id = "book"
         self.candidates = [
             self.candidate(self.figure_chunk, rank=1),
             self.candidate(self.table_chunk, rank=2),
+            self.candidate(self.formula_chunk, rank=3),
         ]
         self.validator = EvidenceSufficiencyValidator(
             self.chunks_document,
@@ -165,6 +239,32 @@ class EvidenceSufficiencyTests(unittest.TestCase):
             any(
                 "Comparison side" in detail
                 for detail in incomplete_comparison["missing_information"]
+            )
+        )
+
+    def test_house_price_inputs_select_formula_without_requiring_input_numbers_in_book(self):
+        result = self.validator.assess(
+            "House-price model: 71 m2, 6 years old. Price?",
+            [self.candidate(self.formula_chunk, rank=1)],
+        )
+
+        self.assertTrue(result["sufficient"])
+        self.assertIn("formula-3.1.1", result["selected_evidence_ids"])
+        self.assertIn("p0016-e0011", result["selected_evidence_ids"])
+        self.assertEqual(result["missing_information"], [])
+
+    def test_house_price_question_without_retrieved_formula_is_insufficient(self):
+        result = self.validator.assess(
+            "House price for area 71 m2 and age 6 years?",
+            self.candidates[:2],
+        )
+
+        self.assertFalse(result["sufficient"])
+        self.assertFalse(result["selected_evidence_ids"])
+        self.assertTrue(
+            any(
+                "house-price formula" in detail
+                for detail in result["missing_information"]
             )
         )
 

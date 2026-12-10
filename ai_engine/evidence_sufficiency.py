@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from ai_engine.calculations import HOUSE_PRICE_FORMULA_ID, is_house_price_calculation
 from ai_engine.hybrid_retrieval import tokenize
 from ai_engine.vector_index import chunk_metadata
 
@@ -346,6 +347,16 @@ class EvidenceSufficiencyValidator:
     ) -> tuple[bool, list[CandidateEvidence], list[str]]:
         evidence_terms = set().union(*(candidate.tokens for candidate in candidates))
         missing: list[str] = []
+        house_price_calculation = is_house_price_calculation(requirements.text)
+        required_terms = requirements.terms
+        if house_price_calculation:
+            normalized_terms = set(required_terms)
+            if "house-price" in normalized_terms:
+                normalized_terms.remove("house-price")
+                normalized_terms.update(("house", "price"))
+            required_terms = frozenset(
+                normalized_terms - {"m2", "m^2", "m²", "old"}
+            )
 
         missing_labels = [
             f"{label_type} {label_number}"
@@ -362,12 +373,34 @@ class EvidenceSufficiencyValidator:
                 + "."
             )
 
-        missing_numbers = sorted(requirements.numbers - evidence_terms)
+        # These values are inputs to the reviewed calculator, not facts the book
+        # needs to repeat. The calculator separately checks their units and mapping.
+        required_numbers = (
+            frozenset()
+            if house_price_calculation
+            else requirements.numbers
+        )
+        missing_numbers = sorted(required_numbers - evidence_terms)
         if missing_numbers:
             missing.append(
                 "Requested numeric values not present in evidence: "
                 + ", ".join(missing_numbers)
                 + "."
+            )
+
+        house_price_formula = next(
+            (
+                candidate
+                for candidate in candidates
+                if candidate.chunk_id == HOUSE_PRICE_FORMULA_ID
+                and candidate.metadata["type"] == "formula"
+                and candidate.metadata["label"] == "3.1.1"
+            ),
+            None,
+        )
+        if house_price_calculation and house_price_formula is None:
+            missing.append(
+                "The verified house-price formula and worked example were not retrieved."
             )
 
         missing_entities = sorted(requirements.entities - evidence_terms)
@@ -396,14 +429,14 @@ class EvidenceSufficiencyValidator:
                     + "."
                 )
 
-        missing_terms = sorted(requirements.terms - evidence_terms)
+        missing_terms = sorted(required_terms - evidence_terms)
         if missing_terms:
             missing.append(
                 "Question-specific terms not present in evidence: "
                 + ", ".join(missing_terms)
                 + "."
             )
-        if not requirements.terms:
+        if not required_terms:
             if not requirements.labels and not requirements.numbers:
                 missing.append(
                     "The question has no identifiable label, numeric value, or content term."
@@ -417,8 +450,8 @@ class EvidenceSufficiencyValidator:
         covered_numbers: set[str] = set()
         covered_labels: set[tuple[str, str]] = set()
         for candidate in candidates:
-            new_terms = requirements.terms & candidate.tokens - covered_terms
-            new_numbers = requirements.numbers & candidate.tokens - covered_numbers
+            new_terms = required_terms & candidate.tokens - covered_terms
+            new_numbers = required_numbers & candidate.tokens - covered_numbers
             new_labels = {
                 label
                 for label in requirements.labels
@@ -431,11 +464,13 @@ class EvidenceSufficiencyValidator:
                 covered_numbers.update(new_numbers)
                 covered_labels.update(new_labels)
             if (
-                requirements.terms <= covered_terms
-                and requirements.numbers <= covered_numbers
+                required_terms <= covered_terms
+                and required_numbers <= covered_numbers
                 and set(requirements.labels) <= covered_labels
             ):
                 break
+        if house_price_calculation and house_price_formula not in selected:
+            selected.append(house_price_formula)
         if not selected:
             return False, [], ["No candidate was selected as supporting evidence."]
         return True, selected, []
