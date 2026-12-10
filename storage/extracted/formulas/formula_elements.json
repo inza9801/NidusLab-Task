@@ -1,0 +1,1200 @@
+{
+  "schema_version": 1,
+  "source_pdf": "C:\\Users\\USER\\Downloads\\Machine_Learning_Essentials.pdf",
+  "source_canonical_json": "C:\\Users\\USER\\Desktop\\NidusLab Task\\storage\\extracted\\canonical_text.json",
+  "source_tables_json": "C:\\Users\\USER\\Desktop\\NidusLab Task\\storage\\extracted\\tables\\table_elements.json",
+  "page_count": 48,
+  "formula_count": 5,
+  "worked_example_count": 10,
+  "formula_elements": [
+    {
+      "element_id": "formula-2.2.1",
+      "formula_label": "2.2.1",
+      "formula_text": "P(hypothesis | evidence) = [P(evidence | hypothesis) × P(hypothesis)] / P(evidence)",
+      "formula_kind": "equation",
+      "transcription_status": "visually_verified",
+      "manual_review_required": false,
+      "chapter": {
+        "number": "2",
+        "title": "Foundations: Data, Probability and Optimisation",
+        "page_number": 10,
+        "bbox": [
+          46.8,
+          106.26,
+          445.53,
+          162.43
+        ]
+      },
+      "section": {
+        "number": "2.2",
+        "title": "Probability and Uncertainty",
+        "page_number": 11,
+        "bbox": [
+          54.0,
+          56.75,
+          266.7,
+          71.1
+        ]
+      },
+      "subsection": null,
+      "page_number": 11,
+      "bbox": [
+        87.75,
+        373.42,
+        451.37,
+        398.07
+      ],
+      "source_element_ids": [
+        "p0011-e0007",
+        "p0011-e0008"
+      ],
+      "supporting_source_element_ids": [
+        "p0011-e0006"
+      ],
+      "variable_definitions": [
+        {
+          "symbol": "P(hypothesis | evidence)",
+          "definition": "Posterior: probability of a hypothesis after seeing evidence.",
+          "source_element_ids": [
+            "p0011-e0006"
+          ]
+        },
+        {
+          "symbol": "P(evidence | hypothesis)",
+          "definition": "Likelihood: probability of the evidence under that hypothesis.",
+          "source_element_ids": [
+            "p0011-e0006"
+          ]
+        },
+        {
+          "symbol": "P(hypothesis)",
+          "definition": "Prior: probability of the hypothesis before seeing the evidence.",
+          "source_element_ids": [
+            "p0011-e0006"
+          ]
+        },
+        {
+          "symbol": "P(evidence)",
+          "definition": "Probability of the evidence; the source equation places it in the denominator.",
+          "source_element_ids": [
+            "p0011-e0006",
+            "p0011-e0008"
+          ]
+        }
+      ],
+      "conditions_assumptions": [
+        {
+          "statement": "The theorem updates a belief using new evidence.",
+          "source_element_ids": [
+            "p0011-e0006"
+          ]
+        }
+      ],
+      "worked_examples": [
+        {
+          "element_id": "worked-example-medical-test",
+          "title": "A medical test",
+          "text": "A disease affects 1% of a population. A test detects it in 95% of people who have it, but also wrongly signals it in 5% of people who do not. Out of 10 000 people, about 100 are ill and 95 of them test positive; of the 9 900 healthy people, about 495 also test positive. So of the 590 positive results, only 95—about 16%—are true cases. Even a “95% accurate” test is mostly wrong when the condition is rare, because the prior matters.",
+          "values": [
+            {
+              "label": "Disease prevalence",
+              "value": "1%"
+            },
+            {
+              "label": "Test sensitivity",
+              "value": "95%"
+            },
+            {
+              "label": "False-positive rate",
+              "value": "5%"
+            },
+            {
+              "label": "Population",
+              "value": "10,000 people"
+            },
+            {
+              "label": "Ill people",
+              "value": "about 100"
+            },
+            {
+              "label": "True positives",
+              "value": "95"
+            },
+            {
+              "label": "Healthy people",
+              "value": "9,900"
+            },
+            {
+              "label": "False positives",
+              "value": "about 495"
+            },
+            {
+              "label": "Positive results",
+              "value": "590"
+            },
+            {
+              "label": "True cases among positive results",
+              "value": "about 16%"
+            }
+          ],
+          "chapter": {
+            "number": "2",
+            "title": "Foundations: Data, Probability and Optimisation",
+            "page_number": 10,
+            "bbox": [
+              46.8,
+              106.26,
+              445.53,
+              162.43
+            ]
+          },
+          "section": {
+            "number": "2.2",
+            "title": "Probability and Uncertainty",
+            "page_number": 11,
+            "bbox": [
+              54.0,
+              56.75,
+              266.7,
+              71.1
+            ]
+          },
+          "subsection": null,
+          "page_number": 11,
+          "bbox": [
+            62.86,
+            414.94,
+            449.89,
+            495.82
+          ],
+          "source_element_ids": [
+            "p0011-e0009",
+            "p0011-e0010"
+          ],
+          "related_formula_ids": [
+            "formula-2.2.1"
+          ],
+          "formula_status": "linked_to_source_formula"
+        },
+        {
+          "element_id": "worked-example-naive-bayes-message",
+          "title": "Filtering a message",
+          "text": "In a training set, 40% of messages are spam. The word “offer” appears in most spam but few genuine messages; the word “meeting” appears in many genuine messages and almost no spam. A new message contains “offer” but not “meeting”. Both clues point the same way, so multiplying the prior by the per-word evidence for each class leaves spam roughly four times more probable than genuine mail. The message is classified as spam with a posterior probability of about 80%.",
+          "values": [
+            {
+              "label": "Spam prior",
+              "value": "40%"
+            },
+            {
+              "label": "Relative likelihood after word evidence",
+              "value": "spam roughly four times more probable"
+            },
+            {
+              "label": "Spam posterior probability",
+              "value": "about 80%"
+            }
+          ],
+          "chapter": {
+            "number": "6",
+            "title": "Nearest Neighbours and Naïve Bayes",
+            "page_number": 29,
+            "bbox": [
+              54.0,
+              42.22,
+              457.2,
+              160.94
+            ]
+          },
+          "section": {
+            "number": "6.2",
+            "title": "Naïve Bayes",
+            "page_number": 30,
+            "bbox": [
+              46.8,
+              552.01,
+              157.11,
+              566.35
+            ]
+          },
+          "subsection": null,
+          "page_number": 31,
+          "bbox": [
+            62.86,
+            270.73,
+            447.89,
+            364.17
+          ],
+          "source_element_ids": [
+            "p0031-e0005",
+            "p0031-e0006"
+          ],
+          "related_formula_ids": [
+            "formula-2.2.1"
+          ],
+          "formula_status": "linked_to_source_formula"
+        }
+      ]
+    },
+    {
+      "element_id": "formula-2.3.1",
+      "formula_label": "2.3.1",
+      "formula_text": "new weights = old weights − learning rate × gradient",
+      "formula_kind": "equation",
+      "transcription_status": "visually_verified",
+      "manual_review_required": false,
+      "chapter": {
+        "number": "2",
+        "title": "Foundations: Data, Probability and Optimisation",
+        "page_number": 10,
+        "bbox": [
+          46.8,
+          106.26,
+          445.53,
+          162.43
+        ]
+      },
+      "section": {
+        "number": "2.3",
+        "title": "Optimisation",
+        "page_number": 12,
+        "bbox": [
+          46.8,
+          464.34,
+          163.85,
+          478.68
+        ]
+      },
+      "subsection": null,
+      "page_number": 13,
+      "bbox": [
+        136.89,
+        139.7,
+        451.38,
+        150.77
+      ],
+      "source_element_ids": [
+        "p0013-e0003"
+      ],
+      "supporting_source_element_ids": [
+        "p0013-e0002",
+        "p0013-e0004"
+      ],
+      "variable_definitions": [
+        {
+          "symbol": "new weights",
+          "definition": "Weights after taking the update step.",
+          "source_element_ids": [
+            "p0013-e0003"
+          ]
+        },
+        {
+          "symbol": "old weights",
+          "definition": "Weights before taking the update step.",
+          "source_element_ids": [
+            "p0013-e0003"
+          ]
+        },
+        {
+          "symbol": "learning rate",
+          "definition": "Hyperparameter setting the size of each gradient-descent step.",
+          "source_element_ids": [
+            "p0013-e0004"
+          ]
+        },
+        {
+          "symbol": "gradient",
+          "definition": "The update moves opposite to the gradient when minimizing the objective.",
+          "source_element_ids": [
+            "p0013-e0002"
+          ]
+        }
+      ],
+      "conditions_assumptions": [
+        {
+          "statement": "Gradient descent minimizes an objective by iterative steps opposite to the gradient.",
+          "source_element_ids": [
+            "p0013-e0002"
+          ]
+        },
+        {
+          "statement": "A learning rate that is too large can overshoot the minimum; one that is too small makes training slow.",
+          "source_element_ids": [
+            "p0013-e0004"
+          ]
+        }
+      ],
+      "worked_examples": []
+    },
+    {
+      "element_id": "formula-3.1.1",
+      "formula_label": "3.1.1",
+      "formula_text": "predicted value = intercept + weight × feature",
+      "formula_kind": "equation",
+      "transcription_status": "visually_verified",
+      "manual_review_required": false,
+      "chapter": {
+        "number": "3",
+        "title": "Linear Models for Regression",
+        "page_number": 15,
+        "bbox": [
+          54.0,
+          41.66,
+          457.2,
+          128.45
+        ]
+      },
+      "section": {
+        "number": "3.1",
+        "title": "The Linear Model",
+        "page_number": 15,
+        "bbox": [
+          54.0,
+          224.94,
+          201.36,
+          239.29
+        ]
+      },
+      "subsection": null,
+      "page_number": 15,
+      "bbox": [
+        150.67,
+        431.22,
+        458.2,
+        442.29
+      ],
+      "source_element_ids": [
+        "p0015-e0007"
+      ],
+      "supporting_source_element_ids": [
+        "p0015-e0003",
+        "p0015-e0004",
+        "p0015-e0005",
+        "p0015-e0008"
+      ],
+      "variable_definitions": [
+        {
+          "symbol": "predicted value",
+          "definition": "The continuous target predicted by the model.",
+          "source_element_ids": [
+            "p0015-e0003"
+          ]
+        },
+        {
+          "symbol": "intercept",
+          "definition": "The constant prediction when every feature is zero.",
+          "source_element_ids": [
+            "p0015-e0005"
+          ]
+        },
+        {
+          "symbol": "weight",
+          "definition": "Learned change in prediction per one-unit feature increase, holding other features fixed.",
+          "source_element_ids": [
+            "p0015-e0004"
+          ]
+        },
+        {
+          "symbol": "feature",
+          "definition": "Input variable multiplied by its learned weight.",
+          "source_element_ids": [
+            "p0015-e0003",
+            "p0015-e0007"
+          ]
+        }
+      ],
+      "conditions_assumptions": [
+        {
+          "statement": "The displayed equation is the single-feature form; multiple features extend it to a plane or hyperplane.",
+          "source_element_ids": [
+            "p0015-e0006",
+            "p0015-e0008"
+          ]
+        }
+      ],
+      "worked_examples": [
+        {
+          "element_id": "worked-example-reading-fitted-model",
+          "title": "Reading a fitted model",
+          "text": "A model for house prices (in thousands of dollars) is fitted on area and age. It learns an intercept of 40, a weight of 2.1 on area in square metres, and a weight of −1.5 on age in years. A 100 m2 house aged 20 years is therefore predicted at 40 + 210 −30 = 220 thousand dollars. Each extra square metre adds about $2 100 to the prediction; each additional year of age subtracts about $1 500. If the house actually sold for 235, the residual is +15.",
+          "values": [
+            {
+              "label": "Intercept",
+              "value": "40 thousand dollars"
+            },
+            {
+              "label": "Area weight",
+              "value": "2.1 per square metre"
+            },
+            {
+              "label": "Age weight",
+              "value": "−1.5 per year"
+            },
+            {
+              "label": "House area",
+              "value": "100 m²"
+            },
+            {
+              "label": "House age",
+              "value": "20 years"
+            },
+            {
+              "label": "Predicted price",
+              "value": "220 thousand dollars"
+            },
+            {
+              "label": "Actual sale price",
+              "value": "235 thousand dollars"
+            },
+            {
+              "label": "Residual",
+              "value": "+15 thousand dollars"
+            }
+          ],
+          "chapter": {
+            "number": "3",
+            "title": "Linear Models for Regression",
+            "page_number": 15,
+            "bbox": [
+              54.0,
+              41.66,
+              457.2,
+              128.45
+            ]
+          },
+          "section": {
+            "number": "3.2",
+            "title": "Fitting by Least Squares",
+            "page_number": 15,
+            "bbox": [
+              54.0,
+              493.01,
+              241.59,
+              507.36
+            ]
+          },
+          "subsection": null,
+          "page_number": 16,
+          "bbox": [
+            55.66,
+            299.6,
+            440.89,
+            380.49
+          ],
+          "source_element_ids": [
+            "p0016-e0011",
+            "p0016-e0012"
+          ],
+          "related_formula_ids": [
+            "formula-3.1.1"
+          ],
+          "formula_status": "linked_to_source_formula"
+        }
+      ]
+    },
+    {
+      "element_id": "formula-4.1.1",
+      "formula_label": "4.1.1",
+      "formula_text": "sigmoid(z) = 1 / (1 + e^(−z))",
+      "formula_kind": "equation",
+      "transcription_status": "visually_verified",
+      "manual_review_required": false,
+      "chapter": {
+        "number": "4",
+        "title": "Linear Models for Classification",
+        "page_number": 20,
+        "bbox": [
+          46.8,
+          108.15,
+          409.58,
+          132.93
+        ]
+      },
+      "section": {
+        "number": "4.1",
+        "title": "Logistic Regression",
+        "page_number": 20,
+        "bbox": [
+          46.8,
+          244.31,
+          204.11,
+          258.65
+        ]
+      },
+      "subsection": null,
+      "page_number": 20,
+      "bbox": [
+        198.64,
+        433.59,
+        451.0,
+        457.13
+      ],
+      "source_element_ids": [
+        "p0020-e0007"
+      ],
+      "supporting_source_element_ids": [
+        "p0020-e0005",
+        "p0020-e0006",
+        "p0020-e0008"
+      ],
+      "variable_definitions": [
+        {
+          "symbol": "z",
+          "definition": "Real-valued score; logistic regression passes its weighted feature sum through the sigmoid.",
+          "source_element_ids": [
+            "p0020-e0005",
+            "p0020-e0006"
+          ]
+        },
+        {
+          "symbol": "sigmoid(z)",
+          "definition": "Value strictly between 0 and 1; in logistic regression it gives the positive-class probability.",
+          "source_element_ids": [
+            "p0020-e0005",
+            "p0020-e0006"
+          ]
+        },
+        {
+          "symbol": "e",
+          "definition": "The exponential base shown in the displayed equation.",
+          "source_element_ids": [
+            "p0020-e0007"
+          ]
+        }
+      ],
+      "conditions_assumptions": [
+        {
+          "statement": "The sigmoid maps any real score to a value strictly between 0 and 1; a zero score maps to one half.",
+          "source_element_ids": [
+            "p0020-e0006"
+          ]
+        },
+        {
+          "statement": "The weighted score is the log-odds of the positive class in logistic regression.",
+          "source_element_ids": [
+            "p0020-e0008"
+          ]
+        }
+      ],
+      "worked_examples": [
+        {
+          "element_id": "worked-example-credit-model",
+          "title": "Interpreting a credit model",
+          "text": "A logistic model for loan default gives the feature “number of late payments” a weight of 0.4. Raising a feature by one unit adds its weight to the log-odds, which multiplies the odds by about 1.5. So each additional late payment makes default roughly one and a half times as likely in odds terms, all else being equal. A weight of −0.7 on “years with current employer” would instead halve the odds for each additional year.",
+          "values": [
+            {
+              "label": "Late-payment weight",
+              "value": "0.4"
+            },
+            {
+              "label": "Odds multiplier per additional late payment",
+              "value": "about 1.5"
+            },
+            {
+              "label": "Current-employer-years weight",
+              "value": "−0.7"
+            },
+            {
+              "label": "Odds effect per additional employer year",
+              "value": "halves the odds"
+            }
+          ],
+          "chapter": {
+            "number": "4",
+            "title": "Linear Models for Classification",
+            "page_number": 20,
+            "bbox": [
+              46.8,
+              108.15,
+              409.58,
+              132.93
+            ]
+          },
+          "section": {
+            "number": "4.2",
+            "title": "Training a Classifier",
+            "page_number": 21,
+            "bbox": [
+              54.0,
+              272.59,
+              214.89,
+              286.93
+            ]
+          },
+          "subsection": null,
+          "page_number": 21,
+          "bbox": [
+            62.86,
+            477.87,
+            447.89,
+            558.75
+          ],
+          "source_element_ids": [
+            "p0021-e0029",
+            "p0021-e0030"
+          ],
+          "related_formula_ids": [
+            "formula-4.1.1"
+          ],
+          "formula_status": "linked_to_source_formula"
+        }
+      ]
+    },
+    {
+      "element_id": "formula-set-5.3.2",
+      "formula_label": "5.3.2",
+      "formula_text": "Accuracy: (TP + TN) / all\nPrecision: TP / (TP + FP)\nRecall: TP / (TP + FN)\nSpecificity: TN / (TN + FP)\nF1 score: harmonic mean of precision and recall",
+      "formula_kind": "table_calculations",
+      "transcription_status": "visually_reviewed_table",
+      "manual_review_required": false,
+      "chapter": {
+        "number": "5",
+        "title": "Model Evaluation and Selection",
+        "page_number": 24,
+        "bbox": [
+          46.8,
+          106.87,
+          409.61,
+          131.65
+        ]
+      },
+      "section": {
+        "number": "5.3",
+        "title": "Measuring Classification Performance",
+        "page_number": 25,
+        "bbox": [
+          54.0,
+          381.54,
+          332.83,
+          395.88
+        ]
+      },
+      "subsection": null,
+      "page_number": 26,
+      "bbox": [
+        66.68,
+        251.33,
+        430.11,
+        328.83
+      ],
+      "source_element_ids": [],
+      "supporting_source_element_ids": [],
+      "source_table_ids": [
+        "table-5.3.2"
+      ],
+      "supporting_source_table_ids": [
+        "table-5.3.1"
+      ],
+      "source_table": {
+        "element_id": "table-5.3.2",
+        "label": "5.3.2",
+        "caption": "Table 5.3.2. Classification measures derived from the confusion matrix.",
+        "headers": [
+          "Measure",
+          "Calculation",
+          "Question answered"
+        ],
+        "rows": [
+          [
+            "Measure",
+            "Calculation",
+            "Question answered"
+          ],
+          [
+            "Accuracy",
+            "(TP + TN) / all",
+            "What fraction is correct?"
+          ],
+          [
+            "Precision",
+            "TP / (TP + FP)",
+            "How reliable are the alarms?"
+          ],
+          [
+            "Recall",
+            "TP / (TP + FN)",
+            "How many positives were found?"
+          ],
+          [
+            "Specificity",
+            "TN / (TN + FP)",
+            "How many negatives were cleared?"
+          ],
+          [
+            "F1 score",
+            "harmonic mean of precision and recall",
+            "Balance of the two"
+          ]
+        ]
+      },
+      "supporting_source_table": {
+        "element_id": "table-5.3.1",
+        "label": "5.3.1",
+        "caption": "Table 5.3.1. The binary confusion matrix.",
+        "headers": [
+          "Actual",
+          "Predicted: Positive",
+          "Predicted: Negative"
+        ],
+        "rows": [
+          [
+            "",
+            "Predicted",
+            ""
+          ],
+          [
+            "Actual",
+            "Positive",
+            "Negative"
+          ],
+          [
+            "Positive",
+            "True positive (TP)",
+            "False negative (FN)"
+          ],
+          [
+            "Negative",
+            "False positive (FP)",
+            "True negative (TN)"
+          ]
+        ]
+      },
+      "variable_definitions": [
+        {
+          "symbol": "TP",
+          "definition": "True positive: positive case correctly identified.",
+          "source_table_ids": [
+            "table-5.3.1"
+          ]
+        },
+        {
+          "symbol": "FN",
+          "definition": "False negative: positive case not identified.",
+          "source_table_ids": [
+            "table-5.3.1"
+          ]
+        },
+        {
+          "symbol": "FP",
+          "definition": "False positive: negative case incorrectly identified as positive.",
+          "source_table_ids": [
+            "table-5.3.1"
+          ]
+        },
+        {
+          "symbol": "TN",
+          "definition": "True negative: negative case correctly identified.",
+          "source_table_ids": [
+            "table-5.3.1"
+          ]
+        },
+        {
+          "symbol": "all",
+          "definition": "The table uses 'all' for the total cases; it does not expand the term in the calculation cell.",
+          "source_table_ids": [
+            "table-5.3.2"
+          ]
+        }
+      ],
+      "conditions_assumptions": [
+        {
+          "statement": "The measures are derived from the binary confusion matrix.",
+          "source_table_ids": [
+            "table-5.3.1",
+            "table-5.3.2"
+          ]
+        },
+        {
+          "statement": "F1 is given as the harmonic mean of precision and recall; no expanded algebraic form is supplied here.",
+          "source_table_ids": [
+            "table-5.3.2"
+          ]
+        }
+      ],
+      "worked_examples": [
+        {
+          "element_id": "worked-example-classification-metrics",
+          "title": "Why accuracy can mislead",
+          "text": "A fraud detector is tested on 10 000 transactions, 100 of which are fraudulent. It flags 120 transactions, 80 of them truly fraudulent. Accuracy is 99.4%, precision is 67% (80 of 120 alarms are real), recall is 80% (80 of 100 frauds caught), and F1 is about 73%. A useless model that never flags anything would still score 99.0% accuracy—but 0% recall. On imbalanced data, always report precision and recall.",
+          "values": [
+            {
+              "label": "Transactions",
+              "value": "10,000"
+            },
+            {
+              "label": "Fraudulent transactions",
+              "value": "100"
+            },
+            {
+              "label": "Transactions flagged",
+              "value": "120"
+            },
+            {
+              "label": "Flagged transactions that were fraudulent",
+              "value": "80"
+            },
+            {
+              "label": "Accuracy",
+              "value": "99.4%"
+            },
+            {
+              "label": "Precision",
+              "value": "67%"
+            },
+            {
+              "label": "Recall",
+              "value": "80%"
+            },
+            {
+              "label": "F1 score",
+              "value": "about 73%"
+            },
+            {
+              "label": "Accuracy when never flagging",
+              "value": "99.0%"
+            },
+            {
+              "label": "Recall when never flagging",
+              "value": "0%"
+            }
+          ],
+          "chapter": {
+            "number": "5",
+            "title": "Model Evaluation and Selection",
+            "page_number": 24,
+            "bbox": [
+              46.8,
+              106.87,
+              409.61,
+              131.65
+            ]
+          },
+          "section": {
+            "number": "5.3",
+            "title": "Measuring Classification Performance",
+            "page_number": 25,
+            "bbox": [
+              54.0,
+              381.54,
+              332.83,
+              395.88
+            ]
+          },
+          "subsection": null,
+          "page_number": 26,
+          "bbox": [
+            55.66,
+            352.44,
+            440.69,
+            433.33
+          ],
+          "source_element_ids": [
+            "p0026-e0008",
+            "p0026-e0009"
+          ],
+          "related_formula_ids": [
+            "formula-set-5.3.2"
+          ],
+          "formula_status": "linked_to_source_formula"
+        }
+      ]
+    }
+  ],
+  "standalone_worked_examples": [
+    {
+      "element_id": "worked-example-softmax-scores",
+      "title": "From scores to probabilities",
+      "text": "A three-class model outputs scores of 2.0 for “cat”, 1.0 for “dog” and 0.1 for “rabbit”. Softmax converts these to probabilities of about 66%, 24% and 10%. The model predicts “cat”, but it is noticeably less certain than the gap between the raw scores might suggest.",
+      "values": [
+        {
+          "label": "Cat score",
+          "value": "2.0"
+        },
+        {
+          "label": "Dog score",
+          "value": "1.0"
+        },
+        {
+          "label": "Rabbit score",
+          "value": "0.1"
+        },
+        {
+          "label": "Cat probability",
+          "value": "about 66%"
+        },
+        {
+          "label": "Dog probability",
+          "value": "about 24%"
+        },
+        {
+          "label": "Rabbit probability",
+          "value": "about 10%"
+        }
+      ],
+      "chapter": {
+        "number": "4",
+        "title": "Linear Models for Classification",
+        "page_number": 20,
+        "bbox": [
+          46.8,
+          108.15,
+          409.58,
+          132.93
+        ]
+      },
+      "section": {
+        "number": "4.3",
+        "title": "More Than Two Classes",
+        "page_number": 21,
+        "bbox": [
+          54.0,
+          593.74,
+          240.31,
+          608.09
+        ]
+      },
+      "subsection": null,
+      "page_number": 22,
+      "bbox": [
+        54.62,
+        170.85,
+        442.43,
+        226.63
+      ],
+      "source_element_ids": [
+        "p0022-e0003",
+        "p0022-e0004"
+      ],
+      "related_formula_ids": [],
+      "formula_status": "no_formula_printed_in_example"
+    },
+    {
+      "element_id": "worked-example-knn-customer",
+      "title": "Classifying a new customer",
+      "text": "A bank stores past customers described by scaled income and scaled credit history, each labelled “repaid” or “defaulted”. For a new applicant, it finds the five most similar past customers: four repaid and one defaulted. With k = 5 the applicant is classified as likely to repay, and the vote fraction—four in five—gives a rough confidence of 80%.",
+      "values": [
+        {
+          "label": "Neighbours (k)",
+          "value": "5"
+        },
+        {
+          "label": "Repaid neighbours",
+          "value": "4"
+        },
+        {
+          "label": "Defaulted neighbours",
+          "value": "1"
+        },
+        {
+          "label": "Vote fraction",
+          "value": "4/5, or 80%"
+        }
+      ],
+      "chapter": {
+        "number": "6",
+        "title": "Nearest Neighbours and Naïve Bayes",
+        "page_number": 29,
+        "bbox": [
+          54.0,
+          42.22,
+          457.2,
+          160.94
+        ]
+      },
+      "section": {
+        "number": "6.1",
+        "title": "k-Nearest Neighbours",
+        "page_number": 29,
+        "bbox": [
+          54.0,
+          261.6,
+          226.87,
+          276.05
+        ]
+      },
+      "subsection": null,
+      "page_number": 30,
+      "bbox": [
+        55.66,
+        326.57,
+        441.07,
+        394.9
+      ],
+      "source_element_ids": [
+        "p0030-e0006",
+        "p0030-e0007"
+      ],
+      "related_formula_ids": [],
+      "formula_status": "no_formula_printed_in_example"
+    },
+    {
+      "element_id": "worked-example-neural-network-step",
+      "title": "One training step in words",
+      "text": "A network predicts a house is worth $250 000; it sold for $230 000. The forward pass produced this prediction. The loss records an error of $20 000. Back-propagation then traces the error backwards: the output weights that pushed the prediction up are told to shrink slightly, and the hidden units that fed them are told how they, in turn, should change. After the update, the same house would be predicted a little closer to its true price. Repeating this over millions of examples is how a network learns.",
+      "values": [
+        {
+          "label": "Predicted house price",
+          "value": "$250,000"
+        },
+        {
+          "label": "Sale price",
+          "value": "$230,000"
+        },
+        {
+          "label": "Loss error",
+          "value": "$20,000"
+        }
+      ],
+      "chapter": {
+        "number": "8",
+        "title": "Neural Networks",
+        "page_number": 38,
+        "bbox": [
+          46.8,
+          110.67,
+          242.99,
+          135.46
+        ]
+      },
+      "section": {
+        "number": "8.3",
+        "title": "How Networks Learn",
+        "page_number": 40,
+        "bbox": [
+          46.8,
+          189.4,
+          217.26,
+          203.75
+        ]
+      },
+      "subsection": null,
+      "page_number": 40,
+      "bbox": [
+        55.66,
+        416.01,
+        440.69,
+        509.45
+      ],
+      "source_element_ids": [
+        "p0040-e0009",
+        "p0040-e0010"
+      ],
+      "related_formula_ids": [],
+      "formula_status": "no_formula_printed_in_example"
+    },
+    {
+      "element_id": "worked-example-customer-segmentation",
+      "title": "Segmenting customers",
+      "text": "A retailer describes each customer by scaled annual spend and scaled visit frequency, then runs k-means with three clusters. The result reveals three segments: frequent high spenders, occasional high spenders, and frequent low spenders. Each centroid summarises a typical customer of its segment and can guide a different marketing approach.",
+      "values": [
+        {
+          "label": "Number of clusters",
+          "value": "3"
+        },
+        {
+          "label": "Segments",
+          "value": "frequent high spenders; occasional high spenders; frequent low spenders"
+        }
+      ],
+      "chapter": {
+        "number": "9",
+        "title": "Unsupervised Learning",
+        "page_number": 43,
+        "bbox": [
+          54.0,
+          41.67,
+          457.2,
+          128.46
+        ]
+      },
+      "section": {
+        "number": "9.1",
+        "title": "Clustering",
+        "page_number": 43,
+        "bbox": [
+          54.0,
+          213.18,
+          152.73,
+          227.52
+        ]
+      },
+      "subsection": null,
+      "page_number": 44,
+      "bbox": [
+        55.66,
+        128.64,
+        441.93,
+        209.53
+      ],
+      "source_element_ids": [
+        "p0044-e0002",
+        "p0044-e0003"
+      ],
+      "related_formula_ids": [],
+      "formula_status": "no_formula_printed_in_example"
+    },
+    {
+      "element_id": "worked-example-pca-images",
+      "title": "Compressing images",
+      "text": "Each small image of a handwritten digit is described by 64 pixel values. PCA shows that about 20 principal components account for 90% of the variation across the images. Replacing the 64 raw pixels with these 20 components shrinks the data by two-thirds, removes much of the pixel noise, and usually leaves classification accuracy almost unchanged.",
+      "values": [
+        {
+          "label": "Raw pixel values",
+          "value": "64"
+        },
+        {
+          "label": "Principal components",
+          "value": "about 20"
+        },
+        {
+          "label": "Variation accounted for",
+          "value": "90%"
+        },
+        {
+          "label": "Data reduction",
+          "value": "two-thirds"
+        }
+      ],
+      "chapter": {
+        "number": "9",
+        "title": "Unsupervised Learning",
+        "page_number": 43,
+        "bbox": [
+          54.0,
+          41.67,
+          457.2,
+          128.46
+        ]
+      },
+      "section": {
+        "number": "9.3",
+        "title": "Dimensionality Reduction",
+        "page_number": 44,
+        "bbox": [
+          46.8,
+          618.25,
+          250.32,
+          632.59
+        ]
+      },
+      "subsection": null,
+      "page_number": 45,
+      "bbox": [
+        62.86,
+        479.76,
+        449.64,
+        560.65
+      ],
+      "source_element_ids": [
+        "p0045-e0025",
+        "p0045-e0026"
+      ],
+      "related_formula_ids": [],
+      "formula_status": "no_formula_printed_in_example"
+    }
+  ],
+  "limitations": [
+    "Formula records cover the visually reviewed numbered equations and classification calculations in Table 5.3.2.",
+    "Worked examples are source transcriptions; no unprinted formula is inferred for an example.",
+    "The page 26 worked example is read from canonical non-text candidates because it is categorized there as ruled-table content."
+  ]
+}

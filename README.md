@@ -85,4 +85,24 @@ figure record; no duplicate OCR or description chunks are created. Figures
 with missing text, model disagreement, or stated uncertainty are flagged for
 manual review.
 
+## Milestone 6 — formulas and worked examples
+
+After Milestones 3 and 4 have generated the canonical text and table records,
+extract the reviewed equations, classification calculations, and worked
+examples:
+
+```powershell
+python .\scripts\extract_formulas.py
+```
+
+The script writes canonical records to
+`storage/extracted/formulas/formula_elements.json` and a page/label inventory
+to `storage/extracted/formulas/formula_extraction_report.md`. Formula records
+retain source section, one-based page number, bounding box, variable definitions,
+conditions, and linked worked examples. Examples without a printed formula are
+kept as examples without deriving one. The page 26 example is read from the
+canonical non-text candidates as it was classified as ruled-table content.
+Equation transcriptions were visually reviewed; this milestone does not execute
+formulas or build retrieval, an API, or a frontend.
+
 The virtual environment is local and is excluded from Git.
