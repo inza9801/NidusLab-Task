@@ -1,0 +1,1477 @@
+{
+  "schema_version": 1,
+  "source_pdf": "C:\\Users\\USER\\Downloads\\Machine_Learning_Essentials.pdf",
+  "source_canonical_json": "C:\\Users\\USER\\Desktop\\NidusLab Task\\storage\\extracted\\canonical_text.json",
+  "page_count": 48,
+  "count": 18,
+  "vision_model": "qwen2.5vl:3b",
+  "figures": [
+    {
+      "element_id": "figure-1.5.1",
+      "figure_label": "1.5.1",
+      "caption": "Figure 1.5.1. The iterative machine learning workflow. The test set is used only once, after all tuning is\ncomplete.",
+      "page_number": 8,
+      "chapter": {
+        "number": "1",
+        "title": "What Is Machine Learning?",
+        "page_number": 5,
+        "bbox": [
+          54.0,
+          106.33,
+          365.85,
+          131.11
+        ]
+      },
+      "section": {
+        "number": "1.5",
+        "title": "The Machine Learning Workflow",
+        "page_number": 7,
+        "bbox": [
+          54.0,
+          594.2,
+          300.32,
+          608.54
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        97.24,
+        80.1,
+        399.56,
+        178.98
+      ],
+      "image_path": "crops/figure_1.5.1_page_8.png",
+      "layout_evidence": {
+        "vector_drawing_count": 20,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "Define\nproblem\nCollect &\nclean data\nEngineer\nfeatures\nTrain\nmodel\nEvaluate on\nvalidation set\nTune hyper-\nparameters\nFinal test\nset check\nDeploy &\nmonitor\nnew data",
+        "native_pdf_text": "Define\nproblem\nCollect &\nclean data\nEngineer\nfeatures\nTrain\nmodel\nEvaluate on\nvalidation set\nTune hyper-\nparameters\nFinal test\nset check\nDeploy &\nmonitor\nnew data"
+      },
+      "description": {
+        "components": [
+          "Define problem",
+          "Collect & clean data",
+          "Engineer features",
+          "Train model",
+          "Deploy & monitor",
+          "Final test set check",
+          "Tune hyperparameters",
+          "Evaluate on validation set"
+        ],
+        "labels": [
+          "Define problem",
+          "Collect & clean data",
+          "Engineer features",
+          "Train model",
+          "Deploy & monitor",
+          "Final test set check",
+          "Tune hyperparameters",
+          "Evaluate on validation set"
+        ],
+        "branches_edges": [
+          "Define problem -> Collect & clean data",
+          "Collect & clean data -> Engineer features",
+          "Engineer features -> Train model",
+          "Train model -> Tune hyperparameters",
+          "Tune hyperparameters -> Evaluate on validation set",
+          "Evaluate on validation set -> Final test set check",
+          "Train model -> Deploy & monitor"
+        ],
+        "conditions": [
+          "Tune hyperparameters",
+          "Evaluate on validation set",
+          "Final test set check"
+        ],
+        "axes_units_legend": [
+          "new data"
+        ],
+        "outcomes": [
+          "Deploy & monitor"
+        ],
+        "uncertainties": [
+          "Tune hyperparameters",
+          "Evaluate on validation set",
+          "Final test set check"
+        ]
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    },
+    {
+      "element_id": "figure-2.2.1",
+      "figure_label": "2.2.1",
+      "caption": "Figure 2.2.1. Left: Gaussian curves with different means and spreads. Right: contours of a two-\ndimensional Gaussian with strongly correlated features.",
+      "page_number": 12,
+      "chapter": {
+        "number": "2",
+        "title": "Foundations: Data, Probability and Optimisation",
+        "page_number": 10,
+        "bbox": [
+          46.8,
+          106.26,
+          445.53,
+          162.43
+        ]
+      },
+      "section": {
+        "number": "2.2",
+        "title": "Probability and Uncertainty",
+        "page_number": 11,
+        "bbox": [
+          54.0,
+          56.75,
+          266.7,
+          71.1
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        54.96,
+        135.11,
+        441.86,
+        325.6
+      ],
+      "image_path": "crops/figure_2.2.1_page_12.png",
+      "layout_evidence": {
+        "vector_drawing_count": 19,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "−6\n−4\n−2\n0\n2\n4\n6\nx\n0.0\n0.1\n0.2\n0.3\n0.4\n0.5\nUnivariate Gaussian densities\nμ = 0, σ = 1\nμ = 0, σ = 2\nμ = 2, σ = 0.7\n−2\n0\n2\nx1\n−3\n−2\n−1\n0\n1\n2\n3\nx2\nBivariate Gaussian, ρ = 0.7",
+        "native_pdf_text": "−6\n−4\n−2\n0\n2\n4\n6\nx\n0.0\n0.1\n0.2\n0.3\n0.4\n0.5\nUnivariate Gaussian densities\nμ = 0, σ = 1\nμ = 0, σ = 2\nμ = 2, σ = 0.7\n−2\n0\n2\nx1\n−3\n−2\n−1\n0\n1\n2\n3\nx2\nBivariate Gaussian, ρ = 0.7"
+      },
+      "description": {
+        "components": [
+          "Gaussian curves",
+          "contours"
+        ],
+        "labels": [
+          "Univariate Gaussian densities",
+          "Bivariate Gaussian, ρ = 0.7"
+        ],
+        "branches_edges": [
+          "x",
+          "x1",
+          "x2"
+        ],
+        "conditions": [
+          "μ = 0, σ = 1",
+          "μ = 0, σ = 2",
+          "μ = 2, σ = 0.7",
+          "ρ = 0.7"
+        ],
+        "axes_units_legend": [
+          "x",
+          "x1",
+          "x2",
+          "μ",
+          "σ",
+          "ρ"
+        ],
+        "outcomes": [
+          "univariate Gaussian densities",
+          "bivariate Gaussian contours"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-2.3.1",
+      "figure_label": "2.3.1",
+      "caption": "Figure 2.3.1. Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly\nto the minimum (star); a large one (right) zig-zags across the valley.",
+      "page_number": 13,
+      "chapter": {
+        "number": "2",
+        "title": "Foundations: Data, Probability and Optimisation",
+        "page_number": 10,
+        "bbox": [
+          46.8,
+          106.26,
+          445.53,
+          162.43
+        ]
+      },
+      "section": {
+        "number": "2.3",
+        "title": "Optimisation",
+        "page_number": 12,
+        "bbox": [
+          46.8,
+          464.34,
+          163.85,
+          478.68
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        78.29,
+        201.57,
+        432.93,
+        392.8
+      ],
+      "image_path": "crops/figure_2.3.1_page_13.png",
+      "layout_evidence": {
+        "vector_drawing_count": 81,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "−3\n−2\n−1\n0\n1\n2\n3\nw1\n−3\n−2\n−1\n0\n1\n2\n3\nw2\nLearning rate η = 0.1\n−3\n−2\n−1\n0\n1\n2\n3\nw1\n−3\n−2\n−1\n0\n1\n2\n3\nw2\nLearning rate η = 0.6",
+        "native_pdf_text": "−3\n−2\n−1\n0\n1\n2\n3\nw1\n−3\n−2\n−1\n0\n1\n2\n3\nw2\nLearning rate η = 0.1\n−3\n−2\n−1\n0\n1\n2\n3\nw1\n−3\n−2\n−1\n0\n1\n2\n3\nw2\nLearning rate η = 0.6"
+      },
+      "description": {
+        "components": [
+          "Gradient descent",
+          "Learning rate"
+        ],
+        "labels": [
+          "Learning rate η = 0.1",
+          "Learning rate η = 0.6"
+        ],
+        "branches_edges": [
+          "smooth convergence",
+          "zig-zagging"
+        ],
+        "conditions": [
+          "modest learning rate",
+          "large learning rate"
+        ],
+        "axes_units_legend": [
+          "w1",
+          "w2"
+        ],
+        "outcomes": [
+          "converges smoothly",
+          "zig-zags across the valley"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-3.2.1",
+      "figure_label": "3.2.1",
+      "caption": "Figure 3.2.1. A least-squares line fitted to 30 noisy observations. The dotted segments are residuals; the\nfitted line makes the sum of their squares as small as possible.",
+      "page_number": 16,
+      "chapter": {
+        "number": "3",
+        "title": "Linear Models for Regression",
+        "page_number": 15,
+        "bbox": [
+          54.0,
+          41.66,
+          457.2,
+          128.45
+        ]
+      },
+      "section": {
+        "number": "3.2",
+        "title": "Fitting by Least Squares",
+        "page_number": 15,
+        "bbox": [
+          54.0,
+          493.01,
+          241.59,
+          507.36
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        99.31,
+        42.0,
+        397.5,
+        252.88
+      ],
+      "image_path": "crops/figure_3.2.1_page_16.png",
+      "layout_evidence": {
+        "vector_drawing_count": 34,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "0\n2\n4\n6\n8\n10\nFeature x\n5\n10\n15\n20\n25\nTarget y\nObservations\nFit: ̂y = 1.91x + 3.43",
+        "native_pdf_text": "0\n2\n4\n6\n8\n10\nFeature x\n5\n10\n15\n20\n25\nTarget y\nObservations\nFit: ̂y = 1.91x + 3.43"
+      },
+      "description": {
+        "components": [
+          "Observations",
+          "Fit: ŷ = 1.91x + 3.43"
+        ],
+        "labels": [
+          "Target y",
+          "Feature x"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [],
+        "outcomes": [
+          "The fitted line minimizes the sum of the squares of the residuals."
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-3.3.1",
+      "figure_label": "3.3.1",
+      "caption": "Figure 3.3.1. Polynomial regression of increasing degree. The dashed curve is the true underlying\npattern.",
+      "page_number": 17,
+      "chapter": {
+        "number": "3",
+        "title": "Linear Models for Regression",
+        "page_number": 15,
+        "bbox": [
+          54.0,
+          41.66,
+          457.2,
+          128.45
+        ]
+      },
+      "section": {
+        "number": "3.3",
+        "title": "Flexibility, Underfitting and Overfitting",
+        "page_number": 16,
+        "bbox": [
+          46.8,
+          457.33,
+          335.47,
+          471.68
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        62.16,
+        94.45,
+        449.05,
+        257.83
+      ],
+      "image_path": "crops/figure_3.3.1_page_17.png",
+      "layout_evidence": {
+        "vector_drawing_count": 55,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "0.0\n0.5\n1.0\nx\n−1\n0\n1\ny\nDegree 1 (underfit)\n0.0\n0.5\n1.0\nx\nDegree 3 (good fit)\n0.0\n0.5\n1.0\nx\nDegree 12 (overfit)",
+        "native_pdf_text": "0.0\n0.5\n1.0\nx\n−1\n0\n1\ny\nDegree 1 (underfit)\n0.0\n0.5\n1.0\nx\nDegree 3 (good fit)\n0.0\n0.5\n1.0\nx\nDegree 12 (overfit)"
+      },
+      "description": {
+        "components": [
+          "Polynomial regression of increasing degree"
+        ],
+        "labels": [
+          "Degree 1 (underfit)",
+          "Degree 3 (good fit)",
+          "Degree 12 (overfit)"
+        ],
+        "branches_edges": [
+          "x",
+          "y"
+        ],
+        "conditions": [
+          "true underlying pattern"
+        ],
+        "axes_units_legend": [
+          "x",
+          "y"
+        ],
+        "outcomes": [
+          "underfit",
+          "good fit",
+          "overfit"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-3.4.1",
+      "figure_label": "3.4.1",
+      "caption": "Figure 3.4.1. As complexity grows, bias falls and variance rises. Error on new data is lowest in between.",
+      "page_number": 18,
+      "chapter": {
+        "number": "3",
+        "title": "Linear Models for Regression",
+        "page_number": 15,
+        "bbox": [
+          54.0,
+          41.66,
+          457.2,
+          128.45
+        ]
+      },
+      "section": {
+        "number": "3.5",
+        "title": "Regularisation",
+        "page_number": 17,
+        "bbox": [
+          54.0,
+          538.01,
+          179.83,
+          552.35
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        111.41,
+        42.0,
+        385.4,
+        215.4
+      ],
+      "image_path": "crops/figure_3.4.1_page_18.png",
+      "layout_evidence": {
+        "vector_drawing_count": 5,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "Model complexity →\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\n1.2\n1.4\nError\nsweet spot\nBias2\nVariance\nExpected test error\nIrreducible noise",
+        "native_pdf_text": "Model complexity →\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\n1.2\n1.4\nError\nsweet spot\nBias2\nVariance\nExpected test error\nIrreducible noise"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "Bias²",
+          "Variance",
+          "Expected test error",
+          "Irreducible noise"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [
+          "Model complexity"
+        ],
+        "outcomes": [
+          "Bias²",
+          "Variance",
+          "Expected test error",
+          "Irreducible noise"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "disagreement",
+        "text_tokens_not_reported_by_vision": [
+          "spot",
+          "sweet"
+        ],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    },
+    {
+      "element_id": "figure-4.1.1",
+      "figure_label": "4.1.1",
+      "caption": "Figure 4.1.1. Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on\ntwo groups of points; the black line is the decision boundary at probability one half.",
+      "page_number": 21,
+      "chapter": {
+        "number": "4",
+        "title": "Linear Models for Classification",
+        "page_number": 20,
+        "bbox": [
+          46.8,
+          108.15,
+          409.58,
+          132.93
+        ]
+      },
+      "section": {
+        "number": "4.1",
+        "title": "Logistic Regression",
+        "page_number": 20,
+        "bbox": [
+          46.8,
+          244.31,
+          204.11,
+          258.65
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        62.16,
+        42.0,
+        449.04,
+        224.07
+      ],
+      "image_path": "crops/figure_4.1.1_page_21.png",
+      "layout_evidence": {
+        "vector_drawing_count": 167,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "−5\n0\n5\nz\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nSigmoid σ(z) = 1/(1 + e−z)\n−4\n−2\n0\n2\n4\nx1\n−4\n−2\n0\n2\n4\nx2\nLogistic regression: P(y = 1 ∣x)\n0.00\n0.15\n0.30\n0.45\n0.60\n0.75\n0.90",
+        "native_pdf_text": "−5\n0\n5\nz\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nSigmoid σ(z) = 1/(1 + e−z)\n−4\n−2\n0\n2\n4\nx1\n−4\n−2\n0\n2\n4\nx2\nLogistic regression: P(y = 1 ∣x)\n0.00\n0.15\n0.30\n0.45\n0.60\n0.75\n0.90"
+      },
+      "description": {
+        "components": [
+          "sigmoid function",
+          "logistic regression plot"
+        ],
+        "labels": [
+          "z",
+          "x1",
+          "x2"
+        ],
+        "branches_edges": [
+          "sigmoid function",
+          "logistic regression decision boundary"
+        ],
+        "conditions": [
+          "z = 0",
+          "probability = 0.5"
+        ],
+        "axes_units_legend": [
+          "x1",
+          "x2",
+          "probability"
+        ],
+        "outcomes": [
+          "sigmoid function output",
+          "logistic regression prediction"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "disagreement",
+        "text_tokens_not_reported_by_vision": [
+          "ez",
+          "p",
+          "x",
+          "y"
+        ],
+        "description_tokens_not_found_in_text": [
+          "probability"
+        ],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    },
+    {
+      "element_id": "figure-5.2.1",
+      "figure_label": "5.2.1",
+      "caption": "Figure 5.2.1. Five-fold cross-validation. Every example is used for validation exactly once.",
+      "page_number": 25,
+      "chapter": {
+        "number": "5",
+        "title": "Model Evaluation and Selection",
+        "page_number": 24,
+        "bbox": [
+          46.8,
+          106.87,
+          409.61,
+          131.65
+        ]
+      },
+      "section": {
+        "number": "5.2",
+        "title": "Cross-Validation",
+        "page_number": 24,
+        "bbox": [
+          46.8,
+          569.35,
+          186.17,
+          583.69
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        92.76,
+        45.36,
+        418.44,
+        174.43
+      ],
+      "image_path": "crops/figure_5.2.1_page_25.png",
+      "layout_evidence": {
+        "vector_drawing_count": 25,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "Round 1\nscore 1\nRound 2\nscore 2\nRound 3\nscore 3\nRound 4\nscore 4\nRound 5\nscore 5\nCross-validation score = average of the five scores\ntraining fold\nvalidation fold",
+        "native_pdf_text": "Round 1\nscore 1\nRound 2\nscore 2\nRound 3\nscore 3\nRound 4\nscore 4\nRound 5\nscore 5\nCross-validation score = average of the five scores\ntraining fold\nvalidation fold"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "Round 1",
+          "Round 2",
+          "Round 3",
+          "Round 4",
+          "Round 5"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [
+          "training fold",
+          "validation fold"
+        ],
+        "outcomes": [
+          "score 1",
+          "score 2",
+          "score 3",
+          "score 4",
+          "score 5"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "disagreement",
+        "text_tokens_not_reported_by_vision": [
+          "average",
+          "crossvalidation",
+          "five",
+          "scores"
+        ],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    },
+    {
+      "element_id": "figure-5.3.1",
+      "figure_label": "5.3.1",
+      "caption": "Figure 5.3.1. ROC curves for two classifiers on the same test data.",
+      "page_number": 27,
+      "chapter": {
+        "number": "5",
+        "title": "Model Evaluation and Selection",
+        "page_number": 24,
+        "bbox": [
+          46.8,
+          106.87,
+          409.61,
+          131.65
+        ]
+      },
+      "section": {
+        "number": "5.4",
+        "title": "Choosing Hyperparameters",
+        "page_number": 26,
+        "bbox": [
+          46.8,
+          574.54,
+          256.73,
+          588.89
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        142.8,
+        42.0,
+        368.4,
+        237.43
+      ],
+      "image_path": "crops/figure_5.3.1_page_27.png",
+      "layout_evidence": {
+        "vector_drawing_count": 5,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nFalse positive rate\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nTrue positive rate\nLogistic regression (AUC=0.86)\nk-NN (k=15) (AUC=0.95)\nRandom guess",
+        "native_pdf_text": "0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nFalse positive rate\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nTrue positive rate\nLogistic regression (AUC=0.86)\nk-NN (k=15) (AUC=0.95)\nRandom guess"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "True positive rate",
+          "False positive rate"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [
+          "AUC=0.86",
+          "AUC=0.95",
+          "Random guess"
+        ],
+        "outcomes": [
+          "Logistic regression",
+          "k-NN (k=15)",
+          "Random guess"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-5.5.1",
+      "figure_label": "5.5.1",
+      "caption": "Figure 5.5.1. Training and validation loss during training. The widening gap after the dashed line\nsignals overfitting.",
+      "page_number": 27,
+      "chapter": {
+        "number": "5",
+        "title": "Model Evaluation and Selection",
+        "page_number": 24,
+        "bbox": [
+          46.8,
+          106.87,
+          409.61,
+          131.65
+        ]
+      },
+      "section": {
+        "number": "5.5",
+        "title": "Diagnosing Problems",
+        "page_number": 27,
+        "bbox": [
+          54.0,
+          344.09,
+          225.67,
+          358.44
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        122.64,
+        448.82,
+        388.57,
+        624.19
+      ],
+      "image_path": "crops/figure_5.5.1_page_27.png",
+      "layout_evidence": {
+        "vector_drawing_count": 4,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "i\ng (\ng\n)\n0\n20\n40\n60\n80\n100\nEpoch\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\n1.2\nLoss\nearly stop\nTraining loss\nValidation loss",
+        "native_pdf_text": "i\ng (\ng\n)\n0\n20\n40\n60\n80\n100\nEpoch\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\n1.2\nLoss\nearly stop\nTraining loss\nValidation loss"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "Training loss",
+          "Validation loss"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [
+          "Epoch",
+          "Loss"
+        ],
+        "outcomes": [
+          "The widening gap after the dashed line signals overfitting."
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "disagreement",
+        "text_tokens_not_reported_by_vision": [
+          "early",
+          "g",
+          "i",
+          "stop"
+        ],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    },
+    {
+      "element_id": "figure-6.1.1",
+      "figure_label": "6.1.1",
+      "caption": "Figure 6.1.1. Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventy-\nfive oversmooth.",
+      "page_number": 29,
+      "chapter": {
+        "number": "6",
+        "title": "Nearest Neighbours and Naïve Bayes",
+        "page_number": 29,
+        "bbox": [
+          54.0,
+          42.22,
+          457.2,
+          160.94
+        ]
+      },
+      "section": {
+        "number": "6.1",
+        "title": "k-Nearest Neighbours",
+        "page_number": 29,
+        "bbox": [
+          54.0,
+          261.6,
+          226.87,
+          276.05
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        62.16,
+        484.8,
+        449.04,
+        629.95
+      ],
+      "image_path": "crops/figure_6.1.1_page_29.png",
+      "layout_evidence": {
+        "vector_drawing_count": 625,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "k = 1\nk = 15\nk = 75",
+        "native_pdf_text": "k = 1\nk = 15\nk = 75"
+      },
+      "description": {
+        "components": [
+          "Decision regions of k-NN on two interleaved crescents"
+        ],
+        "labels": [
+          "k = 1",
+          "k = 15",
+          "k = 75"
+        ],
+        "branches_edges": [
+          "One neighbour overfits; seventy-five oversmooth"
+        ],
+        "conditions": [],
+        "axes_units_legend": [],
+        "outcomes": [],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-7.1.1",
+      "figure_label": "7.1.1",
+      "caption": "Figure 7.1.1. A two-level decision tree for loan approval. Every path from the root to a leaf is a readable\nrule.",
+      "page_number": 33,
+      "chapter": {
+        "number": "7",
+        "title": "Trees, Ensembles and Support Vector Machines",
+        "page_number": 33,
+        "bbox": [
+          53.03,
+          41.71,
+          457.2,
+          159.92
+        ]
+      },
+      "section": {
+        "number": "7.1",
+        "title": "Decision Trees",
+        "page_number": 33,
+        "bbox": [
+          54.0,
+          269.98,
+          179.43,
+          284.32
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        122.71,
+        400.66,
+        388.49,
+        514.63
+      ],
+      "image_path": "crops/figure_7.1.1_page_33.png",
+      "layout_evidence": {
+        "vector_drawing_count": 19,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "Income above 40k?\nHas guarantor?\nApprove\nyes\nReject\nno\nno\nDebt ratio above 0.45?\nReject\nyes\nApprove\nno\nyes",
+        "native_pdf_text": "Income above 40k?\nHas guarantor?\nApprove\nyes\nReject\nno\nno\nDebt ratio above 0.45?\nReject\nyes\nApprove\nno\nyes"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "Income above 40k?",
+          "Has guarantor?",
+          "Debt ratio above 0.45?"
+        ],
+        "branches_edges": [
+          "no",
+          "yes",
+          "yes",
+          "no"
+        ],
+        "conditions": [
+          "Income above 40k?",
+          "Has guarantor?",
+          "Debt ratio above 0.45?"
+        ],
+        "axes_units_legend": [],
+        "outcomes": [
+          "Approve",
+          "Reject",
+          "Reject",
+          "Approve"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-7.1.2",
+      "figure_label": "7.1.2",
+      "caption": "Figure 7.1.2. Three impurity measures for a two-class group, as the proportion of one class varies.",
+      "page_number": 34,
+      "chapter": {
+        "number": "7",
+        "title": "Trees, Ensembles and Support Vector Machines",
+        "page_number": 33,
+        "bbox": [
+          53.03,
+          41.71,
+          457.2,
+          159.92
+        ]
+      },
+      "section": {
+        "number": "7.1",
+        "title": "Decision Trees",
+        "page_number": 33,
+        "bbox": [
+          54.0,
+          269.98,
+          179.43,
+          284.32
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        125.52,
+        185.15,
+        371.29,
+        354.47
+      ],
+      "image_path": "crops/figure_7.1.2_page_34.png",
+      "layout_evidence": {
+        "vector_drawing_count": 5,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nProportion of class 1, p\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nImpurity\nEntropy (bits)\nGini ×2\nMisclassification",
+        "native_pdf_text": "0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nProportion of class 1, p\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nImpurity\nEntropy (bits)\nGini ×2\nMisclassification"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "Impurity",
+          "Proportion of class 1, p"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [
+          "Entropy (bits)",
+          "Gini × 2",
+          "Misclassification"
+        ],
+        "outcomes": [],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-7.3.1",
+      "figure_label": "7.3.1",
+      "caption": "Figure 7.3.1. Left: a linear SVM with its margin (dashed) and support vectors (circled). Right: a kernel\nSVM drawing a curved boundary between two interleaved crescents.",
+      "page_number": 36,
+      "chapter": {
+        "number": "7",
+        "title": "Trees, Ensembles and Support Vector Machines",
+        "page_number": 33,
+        "bbox": [
+          53.03,
+          41.71,
+          457.2,
+          159.92
+        ]
+      },
+      "section": {
+        "number": "7.3",
+        "title": "Support Vector Machines",
+        "page_number": 35,
+        "bbox": [
+          54.0,
+          419.12,
+          249.17,
+          433.47
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        54.96,
+        42.0,
+        441.85,
+        239.65
+      ],
+      "image_path": "crops/figure_7.3.1_page_36.png",
+      "layout_evidence": {
+        "vector_drawing_count": 272,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "−4\n−2\n0\n2\n4\nx1\n−4\n−3\n−2\n−1\n0\n1\n2\n3\n4\nx2\nMaximum-margin hyperplane\n−1\n0\n1\n2\nx1\n−1.0\n−0.5\n0.0\n0.5\n1.0\n1.5\nRBF kernel boundary",
+        "native_pdf_text": "−4\n−2\n0\n2\n4\nx1\n−4\n−3\n−2\n−1\n0\n1\n2\n3\n4\nx2\nMaximum-margin hyperplane\n−1\n0\n1\n2\nx1\n−1.0\n−0.5\n0.0\n0.5\n1.0\n1.5\nRBF kernel boundary"
+      },
+      "description": {
+        "components": [
+          "Maximum-margin hyperplane",
+          "RBF kernel boundary"
+        ],
+        "labels": [
+          "x1",
+          "x2"
+        ],
+        "branches_edges": [
+          "dashed",
+          "solid"
+        ],
+        "conditions": [
+          "Maximum-margin hyperplane",
+          "RBF kernel boundary"
+        ],
+        "axes_units_legend": [
+          "x1",
+          "x2"
+        ],
+        "outcomes": [
+          "Support vectors",
+          "Curved boundary"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-8.1.1",
+      "figure_label": "8.1.1",
+      "caption": "Figure 8.1.1. A fully connected network with three inputs, two hidden layers of four units, and two\noutputs. Every arrow carries its own learned weight—46 parameters in all, including biases.",
+      "page_number": 39,
+      "chapter": {
+        "number": "8",
+        "title": "Neural Networks",
+        "page_number": 38,
+        "bbox": [
+          46.8,
+          110.67,
+          242.99,
+          135.46
+        ]
+      },
+      "section": {
+        "number": "8.1",
+        "title": "From Neurons to Networks",
+        "page_number": 38,
+        "bbox": [
+          46.8,
+          254.79,
+          255.14,
+          269.13
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        133.04,
+        45.1,
+        378.16,
+        190.52
+      ],
+      "image_path": "crops/figure_8.1.1_page_39.png",
+      "layout_evidence": {
+        "vector_drawing_count": 81,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "Input\nHidden 1\nHidden 2\nOutput",
+        "native_pdf_text": "Input\nHidden 1\nHidden 2\nOutput"
+      },
+      "description": {
+        "components": [
+          "Input",
+          "Hidden 1",
+          "Hidden 2",
+          "Output"
+        ],
+        "labels": [
+          "3",
+          "4",
+          "4",
+          "2"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [],
+        "outcomes": [],
+        "uncertainties": [
+          "Numeric-only branch/edge entries were omitted; review the original crop."
+        ]
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    },
+    {
+      "element_id": "figure-8.2.1",
+      "figure_label": "8.2.1",
+      "caption": "Figure 8.2.1. Common activation functions.",
+      "page_number": 39,
+      "chapter": {
+        "number": "8",
+        "title": "Neural Networks",
+        "page_number": 38,
+        "bbox": [
+          46.8,
+          110.67,
+          242.99,
+          135.46
+        ]
+      },
+      "section": {
+        "number": "8.2",
+        "title": "Activation Functions",
+        "page_number": 39,
+        "bbox": [
+          54.0,
+          240.56,
+          220.07,
+          254.9
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        118.61,
+        426.84,
+        392.59,
+        616.95
+      ],
+      "image_path": "crops/figure_8.2.1_page_39.png",
+      "layout_evidence": {
+        "vector_drawing_count": 6,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "−4\n−3\n−2\n−1\n0\n1\n2\n3\n4\nz\n−1\n0\n1\n2\n3\nSigmoid\ntanh\nReLU\nLeaky ReLU",
+        "native_pdf_text": "−4\n−3\n−2\n−1\n0\n1\n2\n3\n4\nz\n−1\n0\n1\n2\n3\nSigmoid\ntanh\nReLU\nLeaky ReLU"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "z"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [],
+        "outcomes": [
+          "Sigmoid",
+          "tanh",
+          "ReLU",
+          "Leaky ReLU"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "consistent",
+        "text_tokens_not_reported_by_vision": [],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": false
+    },
+    {
+      "element_id": "figure-9.1.1",
+      "figure_label": "9.1.1",
+      "caption": "Figure 9.1.1. k-means with three clusters. Crosses mark the centroids after 1, 2 and 10 rounds; starting\nfrom a poor position, they quickly migrate to the true groups.",
+      "page_number": 43,
+      "chapter": {
+        "number": "9",
+        "title": "Unsupervised Learning",
+        "page_number": 43,
+        "bbox": [
+          54.0,
+          41.67,
+          457.2,
+          128.46
+        ]
+      },
+      "section": {
+        "number": "9.1",
+        "title": "Clustering",
+        "page_number": 43,
+        "bbox": [
+          54.0,
+          213.18,
+          152.73,
+          227.52
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        62.16,
+        428.83,
+        449.04,
+        577.09
+      ],
+      "image_path": "crops/figure_9.1.1_page_43.png",
+      "layout_evidence": {
+        "vector_drawing_count": 913,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "p\nq\ny\nAfter 1 iteration\nAfter 2 iterations\nAfter 10 iterations",
+        "native_pdf_text": "p\nq\ny\nAfter 1 iteration\nAfter 2 iterations\nAfter 10 iterations"
+      },
+      "description": {
+        "components": [
+          "k-means"
+        ],
+        "labels": [
+          "three clusters"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [],
+        "outcomes": [
+          "crosses mark the centroids after 1, 2 and 10 rounds"
+        ],
+        "uncertainties": [
+          "starting from a poor position, they quickly migrate to the true groups"
+        ]
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "disagreement",
+        "text_tokens_not_reported_by_vision": [
+          "iteration",
+          "iterations",
+          "p",
+          "q",
+          "y"
+        ],
+        "description_tokens_not_found_in_text": [
+          "clusters",
+          "three"
+        ],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    },
+    {
+      "element_id": "figure-9.3.1",
+      "figure_label": "9.3.1",
+      "caption": "Figure 9.3.1. Left: the two principal directions of correlated two-dimensional data. Right: explained\nvariance for small images of handwritten digits; about 20 of the 64 components retain 90% of the\nvariation.",
+      "page_number": 45,
+      "chapter": {
+        "number": "9",
+        "title": "Unsupervised Learning",
+        "page_number": 43,
+        "bbox": [
+          54.0,
+          41.67,
+          457.2,
+          128.46
+        ]
+      },
+      "section": {
+        "number": "9.3",
+        "title": "Dimensionality Reduction",
+        "page_number": 44,
+        "bbox": [
+          46.8,
+          618.25,
+          250.32,
+          632.59
+        ]
+      },
+      "subsection": null,
+      "bbox": [
+        62.16,
+        229.59,
+        449.05,
+        423.34
+      ],
+      "image_path": "crops/figure_9.3.1_page_45.png",
+      "layout_evidence": {
+        "vector_drawing_count": 279,
+        "image_block_count": 0
+      },
+      "text_evidence": {
+        "source": "native_pdf_text",
+        "status": "available",
+        "ocr_status": "not_needed",
+        "text": "y\np\np (\ng\ng\n)\n−4\n−2\n0\n2\n4\n6\nx1\n−2\n0\n2\n4\nx2\nPC1\nPC2\nPrincipal directions\n0\n10\n20\n30\n40\n50\n60\nComponent\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nExplained variance ratio\nScree plot (8×8 digit images)\nCumulative\nIndividual",
+        "native_pdf_text": "y\np\np (\ng\ng\n)\n−4\n−2\n0\n2\n4\n6\nx1\n−2\n0\n2\n4\nx2\nPC1\nPC2\nPrincipal directions\n0\n10\n20\n30\n40\n50\n60\nComponent\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nExplained variance ratio\nScree plot (8×8 digit images)\nCumulative\nIndividual"
+      },
+      "description": {
+        "components": [],
+        "labels": [
+          "Principal directions",
+          "Scree plot (8×8 digit images)"
+        ],
+        "branches_edges": [],
+        "conditions": [],
+        "axes_units_legend": [
+          "x1",
+          "x2",
+          "Component"
+        ],
+        "outcomes": [
+          "Explained variance ratio",
+          "Cumulative",
+          "Individual"
+        ],
+        "uncertainties": []
+      },
+      "raw_vision_response": null,
+      "comparison": {
+        "status": "disagreement",
+        "text_tokens_not_reported_by_vision": [
+          "g",
+          "p",
+          "pc1",
+          "pc2",
+          "y"
+        ],
+        "description_tokens_not_found_in_text": [],
+        "text_source": "native_pdf_text"
+      },
+      "processing_status": "described",
+      "manual_review": true
+    }
+  ]
+}
