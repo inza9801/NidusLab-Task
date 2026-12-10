@@ -42,4 +42,23 @@ focused standard-library tests with:
 python -m unittest discover -s tests -v
 ```
 
+## Milestone 4 — table extraction
+
+After Milestone 3 has generated `canonical_text.json`, extract the numbered
+table captions and their complete cell grids:
+
+```powershell
+python .\scripts\extract_tables.py
+```
+
+The script scans every PDF page for layout-grid candidates, then accepts only
+grids matched to a numbered table caption. It writes canonical tables to
+`storage/extracted/tables/table_elements.json`, a per-caption status report to
+`storage/extracted/tables/table_extraction_report.md`, and page crops containing
+each table and caption to `storage/extracted/tables/previews/`. The JSON keeps
+all rows and cells, records reviewed header rows, and includes Markdown for
+display. Full-page layout detection can identify callouts and diagrams as
+candidate grids; these are not counted as extracted tables unless linked to a
+table caption.
+
 The virtual environment is local and is excluded from Git.
