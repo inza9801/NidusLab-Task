@@ -162,4 +162,27 @@ corresponding command-line options. The required local Ollama model is
 scalar metadata. This milestone does not add BM25, answer generation, an API,
 or a frontend.
 
+## Milestone 9 — BM25 and hybrid retrieval
+
+After Milestone 8 has built the ChromaDB vector index, build the persisted
+tokenized BM25 corpus from the validated retrieval chunks:
+
+```powershell
+python .\scripts\build_bm25_index.py
+```
+
+The corpus is written to `storage/bm25_index/tokenized_corpus.json`. Its
+manifest data includes the chunk hash, schema/tokenizer versions, and stable
+chunk IDs; the index can be reproducibly rebuilt from `chunks.json`. Set
+`BM25_CORPUS_PATH` to choose another location. Tokenization retains dotted
+labels, identifiers, formula terms, and numeric strings rather than dropping
+them as punctuation or noise.
+
+The retrieval module runs BM25 and Chroma vector top-k searches over the same
+chunk IDs, then fuses their one-based ranks with Reciprocal Rank Fusion
+(`k=60`). Results include the fused score, each retriever's rank and score
+where applicable, and the chunk metadata needed to trace sources. This
+milestone does not generate natural-language answers, expose an API, or
+calibrate retrieval thresholds.
+
 The virtual environment is local and is excluded from Git.
