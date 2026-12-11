@@ -87,11 +87,14 @@ class VectorIndexTests(unittest.TestCase):
                 index.manifest["source_pdf_sha256"],
                 hashlib.sha256(b"test PDF bytes").hexdigest(),
             )
+            self.assertEqual(index.manifest["source_pdf"], "book.pdf")
             stored = index.collection.get(
                 ids=["text-p0001-e0001"],
                 include=["documents", "metadatas"],
             )
             self.assertEqual(stored["ids"], ["text-p0001-e0001"])
+            self.assertIn("Source type: text.", stored["documents"][0])
+            self.assertIn("Machine learning finds patterns", stored["documents"][0])
             self.assertEqual(
                 stored["metadatas"][0],
                 {
@@ -134,6 +137,7 @@ class VectorIndexTests(unittest.TestCase):
         first_index.close()
         self.assertTrue((self.persist_dir / "manifest.json").is_file())
         self.assertEqual(first_index.manifest["chunk_schema_version"], 1)
+        self.assertEqual(first_index.manifest["embedding_document_version"], 2)
         self.assertEqual(
             first_index.manifest["extraction_schema_versions"],
             self.extraction_versions,

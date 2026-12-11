@@ -1,0 +1,872 @@
+{
+  "run_at": "2026-12-11T01:00:19.191942+00:00",
+  "chat_model": "qwen2.5:3b",
+  "embedding_model": "nomic-embed-text:v1.5",
+  "case_count": 20,
+  "metrics": {
+    "retrieval_recall_at_5": 1.0,
+    "citation_accuracy": 1.0,
+    "answer_correctness": 1.0,
+    "abstention_correctness": 1.0,
+    "mean_latency_ms": 7094.77,
+    "p50_latency_ms": 8054.86
+  },
+  "metric_definitions": {
+    "retrieval_recall_at_5": "Fraction of cases with expected sources where all expected section/label references appear in the top five retrieved chunks.",
+    "citation_accuracy": "Fraction of cases where each expected reference is covered by at least one returned source; cases expecting no source pass only when no source is returned. Extra sources are not penalized.",
+    "answer_correctness": "Deterministic expected-fragment or exact-expression check; this is not a semantic human or LLM judge.",
+    "abstention_correctness": "Fraction of the four out-of-book questions that receive the exact configured abstention response."
+  },
+  "results": [
+    {
+      "category": "text",
+      "question": "What is supervised learning?",
+      "expected_answer": "learning from labelled data",
+      "expected_source": [
+        "1.3"
+      ],
+      "actual_answer": "Supervised learning is learning from labelled data: the algorithm sees examples together with their correct targets and learns a mapping from features to targets that can be applied to new, unlabelled cases.",
+      "actual_source": [
+        "p0006-e0006",
+        "p0006-e0007",
+        "p0006-e0008",
+        "p0006-e0009",
+        "p0006-e0010",
+        "p0006-e0011",
+        "p0006-e0012",
+        "p0007-e0001"
+      ],
+      "actual_sources": [
+        {
+          "section": "1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0006"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0007"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0008"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0009"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0010"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0011"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0012"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 7,
+          "type": "text",
+          "label": "p0007-e0001"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.3 Types of Learning",
+        "1 What Is Machine Learning?",
+        "9 Unsupervised Learning",
+        "2.3 Optimisation",
+        "1.3.1"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 15555.74
+    },
+    {
+      "category": "text",
+      "question": "What is a feature in a dataset?",
+      "expected_answer": "measurable property",
+      "expected_source": [
+        "1.2"
+      ],
+      "actual_answer": "A feature in a dataset is a single measurable property recorded for every example, such as floor area, age or the number of times a word appears. The full set of features for one example forms its feature vector.",
+      "actual_source": [
+        "p0005-e0007",
+        "p0005-e0008",
+        "p0005-e0009",
+        "p0005-e0010",
+        "p0005-e0011",
+        "p0005-e0012",
+        "p0006-e0004",
+        "p0006-e0005"
+      ],
+      "actual_sources": [
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 5,
+          "type": "text",
+          "label": "p0005-e0007"
+        },
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 5,
+          "type": "text",
+          "label": "p0005-e0008"
+        },
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 5,
+          "type": "text",
+          "label": "p0005-e0009"
+        },
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 5,
+          "type": "text",
+          "label": "p0005-e0010"
+        },
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 5,
+          "type": "text",
+          "label": "p0005-e0011"
+        },
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 5,
+          "type": "text",
+          "label": "p0005-e0012"
+        },
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0004"
+        },
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 6,
+          "type": "text",
+          "label": "p0006-e0005"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.2 Data, Features and Targets",
+        "2.1 Representing Data",
+        "3.1 The Linear Model",
+        "4.4 Generative and Discriminative Approaches",
+        "1.2.1"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 15513.9
+    },
+    {
+      "category": "text",
+      "question": "What does gradient descent do?",
+      "expected_answer": "minimizing an objective",
+      "expected_source": [
+        "2.3"
+      ],
+      "actual_answer": "Gradient descent is the iterative method of minimizing an objective by repeatedly taking a small step in the direction opposite to the gradient, with the size of each step determined by the learning rate.",
+      "actual_source": [
+        "p0013-e0003",
+        "p0013-e0002",
+        "p0013-e0004",
+        "2.3.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "2.3 Optimisation",
+          "page": 13,
+          "type": "text",
+          "label": "p0013-e0003"
+        },
+        {
+          "section": "2.3 Optimisation",
+          "page": 13,
+          "type": "text",
+          "label": "p0013-e0002"
+        },
+        {
+          "section": "2.3 Optimisation",
+          "page": 13,
+          "type": "text",
+          "label": "p0013-e0004"
+        },
+        {
+          "section": "2.3 Optimisation",
+          "page": 13,
+          "type": "formula",
+          "label": "2.3.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "2.3.1",
+        "2.3 Optimisation",
+        "2.3.1",
+        "2.3.1",
+        "7.2.1"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 10532.19
+    },
+    {
+      "category": "text",
+      "question": "What is overfitting?",
+      "expected_answer": "training data",
+      "expected_source": [
+        "3.3"
+      ],
+      "actual_answer": "Overfitting is when a model learns the noise and accidental quirks of its particular training sample along with the real pattern, performing very well on the training data but noticeably worse on new data.",
+      "actual_source": [
+        "p0016-e0017",
+        "p0017-e0001"
+      ],
+      "actual_sources": [
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 16,
+          "type": "text",
+          "label": "p0016-e0017"
+        },
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 17,
+          "type": "text",
+          "label": "p0017-e0001"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "3.3 Flexibility, Underfitting and Overfitting",
+        "5.5 Diagnosing Problems",
+        "3.3.1",
+        "2.3 Optimisation",
+        "1 What Is Machine Learning?"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 9893.75
+    },
+    {
+      "category": "tables",
+      "question": "What are the columns in Table 1.2.1?",
+      "expected_answer": "Area Bedrooms Age Distance to centre Price",
+      "expected_source": [
+        "1.2.1"
+      ],
+      "actual_answer": "The columns in Table 1.2.1 are House, (m2) Area, Bedrooms, Age (years), Distance to centre (km), and Price ($1000).",
+      "actual_source": [
+        "1.2.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 6,
+          "type": "table",
+          "label": "1.2.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.2.1",
+        "4.4.1",
+        "5.3.1",
+        "5.3.2",
+        "A.1.1"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 9144.37
+    },
+    {
+      "category": "tables",
+      "question": "What training signal is used by supervised learning according to Table 1.3.1?",
+      "expected_answer": "Inputs with correct labels",
+      "expected_source": [
+        "1.3.1"
+      ],
+      "actual_answer": "The training signal used by supervised learning according to Table 1.3.1 is Inputs with correct labels.",
+      "actual_source": [
+        "1.3.1",
+        "1.3.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "1.3 Types of Learning",
+          "page": 7,
+          "type": "table",
+          "label": "1.3.1"
+        },
+        {
+          "section": "1.3 Types of Learning",
+          "page": 7,
+          "type": "text",
+          "label": "1.3.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.3.1",
+        "1.3 Types of Learning",
+        "8.3 How Networks Learn",
+        "1.4 Learning and Generalisation",
+        "8.4 Training Networks Well"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 7912.94
+    },
+    {
+      "category": "tables",
+      "question": "Which method in Table 2.3.1 uses a small batch and is standard for neural networks?",
+      "expected_answer": "Mini-batch SGD",
+      "expected_source": [
+        "2.3.1"
+      ],
+      "actual_answer": "The method in Table 2.3.1 that uses a small batch and is standard for neural networks is Mini-batch SGD.",
+      "actual_source": [
+        "2.3.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "2.3 Optimisation",
+          "page": 13,
+          "type": "table",
+          "label": "2.3.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "2.3.1",
+        "8.5 Specialised Architectures",
+        "8 Neural Networks",
+        "1.3.1",
+        "8.1 From Neurons to Networks"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 7412.04
+    },
+    {
+      "category": "tables",
+      "question": "What formula does Table 5.3.2 give for precision?",
+      "expected_answer": "TP/(TP+FP)",
+      "expected_source": [
+        "5.3.2"
+      ],
+      "actual_answer": "Table 5.3.2 gives the formula for precision as TP / (TP + FP).",
+      "actual_source": [
+        "5.3.2",
+        "5.3.2"
+      ],
+      "actual_sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "table",
+          "label": "5.3.2"
+        },
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "text",
+          "label": "5.3.2"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "5.3.2",
+        "5.3.2",
+        "5.3 Measuring Classification Performance",
+        "3.5.1",
+        "5.3.1"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 8054.86
+    },
+    {
+      "category": "figures",
+      "question": "What sequence does Figure 1.5.1 show in the machine learning workflow?",
+      "expected_answer": "Define problem Collect clean data Engineer features Train model",
+      "expected_source": [
+        "1.5.1"
+      ],
+      "actual_answer": "Figure 1.5.1 shows the sequence of Define problem; Collect & clean data; Engineer features; Train model; Deploy & monitor; Final test set check; Tune hyperparameters; Evaluate on validation set in the machine learning workflow.",
+      "actual_source": [
+        "p0007-e0019",
+        "p0007-e0020",
+        "p0008-e0001",
+        "p0008-e0012",
+        "p0008-e0013",
+        "1.5.1",
+        "1.5.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 7,
+          "type": "text",
+          "label": "p0007-e0019"
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 7,
+          "type": "text",
+          "label": "p0007-e0020"
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
+          "type": "text",
+          "label": "p0008-e0001"
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
+          "type": "text",
+          "label": "p0008-e0012"
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
+          "type": "text",
+          "label": "p0008-e0013"
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
+          "type": "figure",
+          "label": "1.5.1"
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
+          "type": "text",
+          "label": "1.5.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.5 The Machine Learning Workflow",
+        "1.5.1",
+        "1.1 Defining Machine Learning",
+        "A.3 Responsible Machine Learning",
+        "1.4 Learning and Generalisation"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 14703.96
+    },
+    {
+      "category": "figures",
+      "question": "What difference is shown between the Gaussian curves in Figure 2.2.1?",
+      "expected_answer": "means spreads",
+      "expected_source": [
+        "2.2.1"
+      ],
+      "actual_answer": "Figure 2.2.1 shows Gaussian curves with different means and spreads, as well as contours of a two-dimensional Gaussian with strongly correlated features.",
+      "actual_source": [
+        "2.2.1",
+        "2.2.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "2.2 Probability and Uncertainty",
+          "page": 12,
+          "type": "figure",
+          "label": "2.2.1"
+        },
+        {
+          "section": "2.2 Probability and Uncertainty",
+          "page": 12,
+          "type": "text",
+          "label": "2.2.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "2.2.1",
+        "9.2 Gaussian Mixture Models",
+        "5.3.1",
+        "2.2 Probability and Uncertainty",
+        "3.3.1"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 8389.35
+    },
+    {
+      "category": "figures",
+      "question": "What does Figure 3.3.1 illustrate?",
+      "expected_answer": "underfit overfit",
+      "expected_source": [
+        "3.3.1"
+      ],
+      "actual_answer": "Figure 3.3.1 illustrates Polynomial regression of increasing degree, with components labeled as underfit, good fit, and overfit, and the true underlying pattern is depicted as the dashed curve.",
+      "actual_source": [
+        "3.3.1",
+        "3.3.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 17,
+          "type": "figure",
+          "label": "3.3.1"
+        },
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 17,
+          "type": "text",
+          "label": "3.3.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "3.3.1",
+        "8.2.1",
+        "5.5.1",
+        "6.1.1",
+        "3.1 The Linear Model"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 9271.63
+    },
+    {
+      "category": "figures",
+      "question": "What does the scree plot in Figure 9.3.1 help decide?",
+      "expected_answer": "principal components to retain",
+      "expected_source": [
+        "9.3.1"
+      ],
+      "actual_answer": "The scree plot in Figure 9.3.1 helps decide the number of principal components to retain based on the explained variance ratio and the cumulative explained variance.",
+      "actual_source": [
+        "9.3.1",
+        "9.3.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "figure",
+          "label": "9.3.1"
+        },
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "text",
+          "label": "9.3.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "9.3.1",
+        "9.3.1",
+        "6.1.1",
+        "9.3 Dimensionality Reduction",
+        "7.1.1"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 8741.34
+    },
+    {
+      "category": "calculations",
+      "question": "Calculate the house price for a 70 m2 house aged 5 years.",
+      "expected_answer": "$179,500",
+      "expected_source": [
+        "3.1.1"
+      ],
+      "actual_answer": "Formula: predicted value = intercept + weight × feature (the book states that multiple features extend this form).\nSubstitution: 40 + (2.1 × 70) − (1.5 × 5) = 179.5 thousand dollars.\nResult: $179,500.",
+      "actual_source": [
+        "3.1.1",
+        "p0015-e0007",
+        "p0016-e0011",
+        "p0016-e0012"
+      ],
+      "actual_sources": [
+        {
+          "section": "3.1 The Linear Model",
+          "page": 15,
+          "type": "formula",
+          "label": "3.1.1"
+        },
+        {
+          "section": "3.1 The Linear Model",
+          "page": 15,
+          "type": "text",
+          "label": "p0015-e0007"
+        },
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "text",
+          "label": "p0016-e0011"
+        },
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "text",
+          "label": "p0016-e0012"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.2.1",
+        "3.1.1",
+        "3.6 Measuring Regression Quality",
+        "5.4 Choosing Hyperparameters",
+        "1.2 Data, Features and Targets"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 2120.21
+    },
+    {
+      "category": "calculations",
+      "question": "Predict the house price for a 100 m2 house aged 20 years.",
+      "expected_answer": "220",
+      "expected_source": [
+        "3.1.1"
+      ],
+      "actual_answer": "Formula: predicted value = intercept + weight × feature (the book states that multiple features extend this form).\nSubstitution: 40 + (2.1 × 100) − (1.5 × 20) = 220 thousand dollars.\nResult: $220,000.",
+      "actual_source": [
+        "3.1.1",
+        "p0015-e0007",
+        "p0016-e0011",
+        "p0016-e0012"
+      ],
+      "actual_sources": [
+        {
+          "section": "3.1 The Linear Model",
+          "page": 15,
+          "type": "formula",
+          "label": "3.1.1"
+        },
+        {
+          "section": "3.1 The Linear Model",
+          "page": 15,
+          "type": "text",
+          "label": "p0015-e0007"
+        },
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "text",
+          "label": "p0016-e0011"
+        },
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "text",
+          "label": "p0016-e0012"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "3.1.1",
+        "1.2.1",
+        "3.6 Measuring Regression Quality",
+        "1.2 Data, Features and Targets",
+        "6.1 k-Nearest Neighbours"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 2089.6
+    },
+    {
+      "category": "calculations",
+      "question": "Calculate the house price for a 90 m2 house.",
+      "expected_answer": "Provide the house age",
+      "expected_source": [
+        "3.1.1"
+      ],
+      "actual_answer": "Provide the house age in years.",
+      "actual_source": [
+        "3.1.1"
+      ],
+      "actual_sources": [
+        {
+          "section": "3.1 The Linear Model",
+          "page": 15,
+          "type": "formula",
+          "label": "3.1.1"
+        }
+      ],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.2.1",
+        "3.1.1",
+        "3.6 Measuring Regression Quality",
+        "8.3 How Networks Learn",
+        "6.1 k-Nearest Neighbours"
+      ],
+      "retrieval_recall_at_5_hit": true,
+      "latency_ms": 2113.15
+    },
+    {
+      "category": "calculations",
+      "question": "Compute the area of a triangle with base 10 metres and height 5 metres.",
+      "expected_answer": "I don't know",
+      "expected_source": [],
+      "actual_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "actual_source": [],
+      "actual_sources": [],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": null,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "1.2.1",
+        "5.3.2",
+        "6.1 k-Nearest Neighbours",
+        "6.1.1",
+        "3.1.1"
+      ],
+      "retrieval_recall_at_5_hit": null,
+      "latency_ms": 2102.64
+    },
+    {
+      "category": "out-of-book",
+      "question": "What is the capital of France?",
+      "expected_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "expected_source": [],
+      "actual_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "actual_source": [],
+      "actual_sources": [],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": true,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "8.5 Specialised Architectures",
+        "6.1.1",
+        "1 What Is Machine Learning?",
+        "1.2 Data, Features and Targets",
+        "7.3 Support Vector Machines"
+      ],
+      "retrieval_recall_at_5_hit": null,
+      "latency_ms": 2099.02
+    },
+    {
+      "category": "out-of-book",
+      "question": "How do I train a quantum neural network on a 8-qubit computer?",
+      "expected_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "expected_source": [],
+      "actual_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "actual_source": [],
+      "actual_sources": [],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": true,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "8 Neural Networks",
+        "8.4 Training Networks Well",
+        "8.5 Specialised Architectures",
+        "8.1 From Neurons to Networks",
+        "8.3 How Networks Learn"
+      ],
+      "retrieval_recall_at_5_hit": null,
+      "latency_ms": 2087.95
+    },
+    {
+      "category": "out-of-book",
+      "question": "What is the ISBN of this book?",
+      "expected_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "expected_source": [],
+      "actual_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "actual_source": [],
+      "actual_sources": [],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": true,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "2 Foundations: Data, Probability and Optimisation",
+        "3 Linear Models for Regression",
+        "A.1.1",
+        "1.4 Learning and Generalisation",
+        "4.4 Generative and Discriminative Approaches"
+      ],
+      "retrieval_recall_at_5_hit": null,
+      "latency_ms": 2081.69
+    },
+    {
+      "category": "out-of-book",
+      "question": "What is today's weather in Dhaka?",
+      "expected_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "expected_source": [],
+      "actual_answer": "I don't know. The provided book does not contain sufficient information to answer this.",
+      "actual_source": [],
+      "actual_sources": [],
+      "source_correctness": true,
+      "answer_correctness": true,
+      "abstention_correctness": true,
+      "pass_fail": "pass",
+      "retrieved_top_5_labels": [
+        "6.1.1",
+        "4.4 Generative and Discriminative Approaches",
+        "2.3.1",
+        "1.4 Learning and Generalisation",
+        "5.3.1"
+      ],
+      "retrieval_recall_at_5_hit": null,
+      "latency_ms": 2075.11
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "source_pdf": "C:\\Users\\USER\\Downloads\\Machine_Learning_Essentials.pdf",
-  "source_canonical_json": "C:\\Users\\USER\\Desktop\\NidusLab Task\\storage\\extracted\\canonical_text.json",
+  "source_pdf": "Machine_Learning_Essentials.pdf",
+  "source_canonical_json": "storage/extracted/canonical_text.json",
   "page_count": 48,
   "count": 18,
   "vision_model": "qwen2.5vl:3b",

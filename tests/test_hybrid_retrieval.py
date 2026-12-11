@@ -106,6 +106,17 @@ class HybridRetrievalTests(unittest.TestCase):
         self.assertIn("40k", tokens)
         self.assertIn("0.45", tokens)
 
+    def test_modality_search_terms_are_included_in_bm25_documents(self):
+        tokens_by_id = {
+            record["chunk_id"]: record["tokens"]
+            for record in self.corpus["records"]
+        }
+
+        self.assertIn("illustration", tokens_by_id["figure-7.1.1"])
+        self.assertIn("graph", tokens_by_id["figure-7.1.1"])
+        self.assertIn("tabular", tokens_by_id["table-5.3.1"])
+        self.assertIn("columns", tokens_by_id["table-5.3.1"])
+
     def test_bm25_finds_exact_figure_table_labels_and_numeric_strings(self):
         figure_results = search_bm25(self.bm25_index, "Figure 7.1.1", top_k=3)
         table_results = search_bm25(self.bm25_index, "Table 5.3.1", top_k=3)

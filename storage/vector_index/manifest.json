@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "source_pdf": "Machine_Learning_Essentials.pdf",
+  "source_pdf_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "chunks_sha256": "ffdfc60b04aea7fc8fe9bddcd1b9d5411e74aa8620800b50550dd4e5f79963e3",
+  "chunk_schema_version": 1,
+  "extraction_schema_versions": {
+    "canonical_text": 1,
+    "tables": 1,
+    "figures": 1,
+    "formulas": 1
+  },
+  "chunk_count": 91,
+  "embedding_model": "nomic-embed-text:v1.5",
+  "embedding_document_version": 2,
+  "collection_name": "niduslab_ml_essentials",
+  "document_id": "Machine_Learning_Essentials",
+  "embedding_dimension": 768,
+  "build_timestamp_utc": "2026-12-11T00:46:52Z"
+}

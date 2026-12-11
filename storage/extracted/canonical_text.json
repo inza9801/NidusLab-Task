@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "source_pdf": "C:\\Users\\USER\\Downloads\\Machine_Learning_Essentials.pdf",
-  "source_audit_json": "C:\\Users\\USER\\Desktop\\NidusLab Task\\storage\\extracted\\pdf_inspection.json",
+  "source_pdf": "Machine_Learning_Essentials.pdf",
+  "source_audit_json": "storage/extracted/pdf_inspection.json",
   "page_count": 48,
   "heading_detection": {
     "chapter_min_font_size": 20.0,

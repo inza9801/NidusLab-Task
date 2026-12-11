@@ -57,6 +57,35 @@ QUESTION_STOP_WORDS = frozenset(
         "describe",
         "does",
         "do",
+        "described",
+        "method",
+        "methods",
+        "illustrate",
+        "illustrates",
+        "illustrated",
+        "using",
+        "used",
+        "uses",
+        "help",
+        "helps",
+        "helped",
+        "decide",
+        "decides",
+        "shown",
+        "listed",
+        "difference",
+        "differences",
+        "calculate",
+        "calculates",
+        "calculation",
+        "compute",
+        "computes",
+        "estimate",
+        "estimates",
+        "predict",
+        "predicts",
+        "prediction",
+        "formula",
         "explain",
         "for",
         "from",
@@ -355,7 +384,7 @@ class EvidenceSufficiencyValidator:
                 normalized_terms.remove("house-price")
                 normalized_terms.update(("house", "price"))
             required_terms = frozenset(
-                normalized_terms - {"m2", "m^2", "m²", "old"}
+                normalized_terms - {"m2", "m^2", "m²", "old", "aged"}
             )
 
         missing_labels = [

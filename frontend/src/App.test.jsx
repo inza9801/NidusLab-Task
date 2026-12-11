@@ -129,6 +129,52 @@ describe("chat experience", () => {
       .toBeInTheDocument();
   });
 
+  it("exposes the desktop panel resize controls", async () => {
+    render(<App />);
+
+    expect(await screen.findByRole("button", {
+      name: "Resize history and chat panels",
+    })).toBeInTheDocument();
+    expect(screen.getByRole("button", {
+      name: "Resize chat and PDF viewer panels",
+    })).toBeInTheDocument();
+    expect(screen.getByRole("button", {
+      name: "Resize PDF and source preview height",
+    })).toBeInTheDocument();
+  });
+
+  it("shows visible processing stages while the answer is pending", async () => {
+    const user = userEvent.setup();
+    let resolveAnswer;
+    vi.mocked(api.askInConversation).mockReturnValue(
+      new Promise((resolve) => {
+        resolveAnswer = resolve;
+      }),
+    );
+    render(<App />);
+
+    const composer = await screen.findByRole("textbox", {
+      name: "Ask a question about the book",
+    });
+    await user.type(composer, "What is supervised learning?");
+    await user.click(screen.getByRole("button", { name: "Send question" }));
+
+    await waitFor(() =>
+      expect(api.askInConversation).toHaveBeenCalledWith(
+        "new-id",
+        "What is supervised learning?",
+      ),
+    );
+    expect(
+      await screen.findByText(
+        "Searching the book and preparing a grounded answer...",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send question" })).toBeDisabled();
+
+    resolveAnswer(exchange());
+  });
+
   it("asks the API and a source click navigates to its cited page", async () => {
     const user = userEvent.setup();
     render(<App />);

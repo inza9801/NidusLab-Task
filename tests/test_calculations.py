@@ -6,6 +6,7 @@ from ai_engine.calculations import (
     UnsupportedCalculationError,
     calculate_house_price,
     format_house_price_answer,
+    is_calculation_request,
 )
 
 
@@ -46,6 +47,15 @@ def formula_record():
 
 
 class CalculationTests(unittest.TestCase):
+    def test_formula_explanation_is_not_confused_with_arithmetic(self):
+        self.assertFalse(
+            is_calculation_request(
+                "What formula does Table 5.3.2 give for precision?"
+            )
+        )
+        self.assertFalse(is_calculation_request("What does precision calculate?"))
+        self.assertTrue(is_calculation_request("Calculate sigmoid for z=2."))
+
     def test_house_price_uses_book_coefficients_and_explicit_units(self):
         result = calculate_house_price(
             "House-price model: 70 m2, 5 years old. Price?",

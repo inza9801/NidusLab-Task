@@ -46,6 +46,20 @@ function App() {
   const [isLoadingConversation, setIsLoadingConversation] = useState(false);
   const [isCreatingConversation, setIsCreatingConversation] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const [processingStage, setProcessingStage] = useState("Retrieving relevant passages...");
+  const [historyWidth, setHistoryWidth] = useState(() => {
+    const saved = Number(window.localStorage?.getItem("niduslab-history-width"));
+    return saved >= 220 && saved <= 360 ? saved : 252;
+  });
+  const [readerWidth, setReaderWidth] = useState(() => {
+    const saved = Number(window.localStorage?.getItem("niduslab-reader-width"));
+    return saved >= 340 && saved <= 650 ? saved : 390;
+  });
+  const [previewHeight, setPreviewHeight] = useState(() => {
+    const saved = Number(window.localStorage?.getItem("niduslab-preview-height-v2"));
+    return saved >= 140 && saved <= 900 ? saved : 210;
+  });
+  const [isResizing, setIsResizing] = useState(false);
   const [error, setError] = useState(null);
   const [historyError, setHistoryError] = useState(null);
   const [statusMessage, setStatusMessage] = useState("Ready when you are.");
@@ -218,8 +232,17 @@ function App() {
     if (!trimmedQuestion || isSending || isCreatingConversation) return;
 
     setIsSending(true);
-    setError(null);
+    setProcessingStage("Retrieving relevant passages...");
     setStatusMessage("Searching the book and preparing a grounded answer...");
+    const validationTimer = window.setTimeout(() => {
+      setProcessingStage("Checking evidence and citations...");
+      setStatusMessage("Retrieval complete. Checking whether the book supports your question...");
+    }, 650);
+    const generationTimer = window.setTimeout(() => {
+      setProcessingStage("Generating the grounded response...");
+      setStatusMessage("Evidence checked. Preparing the answer...");
+    }, 1800);
+    setError(null);
     let targetConversationId = conversationIdRef.current;
 
     try {
@@ -254,6 +277,8 @@ function App() {
       setError(cause instanceof Error ? cause.message : "Your question could not be answered.");
       setStatusMessage("Your question is still in the composer. You can retry.");
     } finally {
+      window.clearTimeout(validationTimer);
+      window.clearTimeout(generationTimer);
       setIsSending(false);
     }
   }
@@ -302,8 +327,87 @@ function App() {
     }
   }
 
+  function beginHorizontalResize(event, side) {
+    if (window.matchMedia("(max-width: 1030px)").matches) return;
+    event.preventDefault();
+    setIsResizing(true);
+    const shell = event.currentTarget.closest(".app-shell");
+    const shellRect = shell?.getBoundingClientRect();
+    if (!shellRect) return;
+
+    document.body.classList.add("is-resizing");
+    let nextHistoryWidth = historyWidth;
+    let nextReaderWidth = readerWidth;
+    const move = (pointerEvent) => {
+      if (side === "history") {
+        nextHistoryWidth = Math.round(
+          Math.max(220, Math.min(360, pointerEvent.clientX - shellRect.left)),
+        );
+        setHistoryWidth(nextHistoryWidth);
+      } else {
+        nextReaderWidth = Math.round(
+          Math.max(340, Math.min(650, shellRect.right - pointerEvent.clientX)),
+        );
+        setReaderWidth(nextReaderWidth);
+      }
+    };
+    const stop = () => {
+      document.body.classList.remove("is-resizing");
+      setIsResizing(false);
+      window.localStorage?.setItem("niduslab-history-width", String(nextHistoryWidth));
+      window.localStorage?.setItem("niduslab-reader-width", String(nextReaderWidth));
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", stop);
+    };
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", stop, { once: true });
+  }
+
+  function beginVerticalResize(event) {
+    if (window.matchMedia("(max-width: 1030px)").matches) return;
+    event.preventDefault();
+    setIsResizing(true);
+    const reader = event.currentTarget.closest(".reader-panel");
+    const readerRect = reader?.getBoundingClientRect();
+    if (!readerRect) return;
+    const resizeHandleHeight = event.currentTarget.getBoundingClientRect().height || 8;
+
+    document.body.classList.add("is-resizing");
+    document.body.classList.add("is-resizing-preview");
+    let nextPreviewHeight = previewHeight;
+    const move = (pointerEvent) => {
+      const readerHeaderHeight =
+        reader.querySelector(".reader-header")?.getBoundingClientRect().height ?? 72;
+      const pdfToolbarHeight =
+        reader.querySelector(".pdf-toolbar")?.getBoundingClientRect().height ?? 48;
+      const maxPreviewHeight = Math.min(
+        900,
+        Math.round(readerRect.height - readerHeaderHeight - pdfToolbarHeight - resizeHandleHeight - 48),
+      );
+      nextPreviewHeight = Math.round(
+        Math.max(140, Math.min(maxPreviewHeight, readerRect.bottom - pointerEvent.clientY)),
+      );
+      setPreviewHeight(nextPreviewHeight);
+    };
+    const stop = () => {
+      document.body.classList.remove("is-resizing");
+      document.body.classList.remove("is-resizing-preview");
+      setIsResizing(false);
+      window.localStorage?.setItem("niduslab-preview-height-v2", String(nextPreviewHeight));
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", stop);
+    };
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", stop, { once: true });
+  }
+
   return (
-    <div className="app-shell">
+    <div
+      className={`app-shell ${isResizing ? "is-resizing" : ""}`}
+      style={{
+        gridTemplateColumns: `${historyWidth}px 6px minmax(420px, 1fr) 6px ${readerWidth}px`,
+      }}
+    >
       {mobilePanel && (
         <button
           aria-label="Close side panel"
@@ -422,6 +526,13 @@ function App() {
           </div>
         </div>
       </aside>
+
+      <button
+        aria-label="Resize history and chat panels"
+        className="panel-resizer panel-resizer-history"
+        onPointerDown={(event) => beginHorizontalResize(event, "history")}
+        type="button"
+      />
 
       <main className="chat-panel">
         <header className="chat-header">
@@ -581,7 +692,7 @@ function App() {
                   </div>
                   <div className="thinking-bubble">
                     <span className="thinking-dots"><i /><i /><i /></span>
-                    <span>Reading the relevant pages...</span>
+                    <span>{processingStage}</span>
                   </div>
                 </div>
               )}
@@ -629,6 +740,13 @@ function App() {
         </footer>
       </main>
 
+      <button
+        aria-label="Resize chat and PDF viewer panels"
+        className="panel-resizer panel-resizer-reader"
+        onPointerDown={(event) => beginHorizontalResize(event, "reader")}
+        type="button"
+      />
+
       <aside
         aria-label="PDF source viewer"
         className={`reader-panel ${mobilePanel === "reader" ? "is-mobile-open" : ""}`}
@@ -653,15 +771,28 @@ function App() {
           </div>
         </div>
 
-        <PdfViewer
-          pageNumber={pageNumber}
-          onPageChange={handlePdfPageChange}
-          bbox={sourceDetails?.bbox ?? null}
-          isLoadingSource={isLoadingSource}
-          onLoadError={handleViewerLoadError}
+        <div className="pdf-viewer-region">
+          <PdfViewer
+            pageNumber={pageNumber}
+            onPageChange={handlePdfPageChange}
+            bbox={sourceDetails?.bbox ?? null}
+            isLoadingSource={isLoadingSource}
+            onLoadError={handleViewerLoadError}
+          />
+        </div>
+
+        <button
+          aria-label="Resize PDF and source preview height"
+          className="panel-resizer panel-resizer-preview"
+          onPointerDown={beginVerticalResize}
+          type="button"
         />
 
-        <section className="source-preview-panel" aria-live="polite">
+        <section
+          className="source-preview-panel"
+          aria-live="polite"
+          style={{ height: previewHeight, flexBasis: previewHeight }}
+        >
           <div className="preview-heading">
             <div>
               <span className="eyebrow">SOURCE PREVIEW</span>

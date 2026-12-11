@@ -289,6 +289,29 @@ class AnswerGenerationTests(unittest.TestCase):
 
         self.assertEqual(result, {"answer": ABSTENTION_ANSWER, "sources": []})
 
+    def test_calculation_definition_is_answered_from_evidence(self):
+        response = {
+            "message": {
+                "content": json.dumps(
+                    {
+                        "answer": "Precision divides true positives by all predicted positives.",
+                        "source_ids": ["formula-3.1.1"],
+                    }
+                )
+            }
+        }
+        with patch(
+            "ai_engine.answer_generation.urllib.request.urlopen",
+            return_value=FakeResponse(response),
+        ) as mocked:
+            result = answer_question(
+                "In Table 5.3.2, what does precision calculate?",
+                self.assessment,
+                self.records,
+            )
+
+        self.assertIn("Precision divides", result["answer"])
+        mocked.assert_called_once()
 
 if __name__ == "__main__":
     unittest.main()

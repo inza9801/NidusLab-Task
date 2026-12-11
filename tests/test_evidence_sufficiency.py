@@ -209,6 +209,102 @@ class EvidenceSufficiencyTests(unittest.TestCase):
         self.assertEqual(result["selected_evidence_ids"], [])
         self.assertEqual(result["sources"], [])
 
+    def test_figure_question_wording_does_not_override_matching_figure_evidence(self):
+        figure = {
+            "element_id": "figure-3.3.1",
+            "type": "figure",
+            "label": "3.3.1",
+            "section": {"number": "3.3", "title": "Overfitting"},
+            "page_number": 18,
+            "content": (
+                "Figure 3.3.1. Polynomial regression of increasing degree. "
+                "Degree 1 underfits, degree 3 fits well, and degree 12 overfits."
+            ),
+            "source_linkage": {
+                "source_element_ids": ["figure-3.3.1"],
+                "source_table_ids": [],
+            },
+        }
+        canonical = {
+            "figure-3.3.1": {
+                "element_id": "figure-3.3.1",
+                "figure_label": "3.3.1",
+                "page_number": 18,
+                "section": {"number": "3.3", "title": "Overfitting"},
+            }
+        }
+        validator = EvidenceSufficiencyValidator(
+            {"page_count": 48, "chunks": [figure]},
+            canonical,
+        )
+
+        result = validator.assess(
+            "What does Figure 3.3.1 illustrate?",
+            [self.candidate(figure, rank=1)],
+        )
+
+        self.assertTrue(result["sufficient"], result["missing_information"])
+        self.assertIn("figure-3.3.1", result["selected_evidence_ids"])
+
+    def test_table_question_framing_words_do_not_block_matching_grid(self):
+        self.table_chunk["content"] = (
+            "Table 5.3.1. Optimisation methods compared. Mini-batch gradient "
+            "descent uses a small random group of examples."
+        )
+        result = self.validator.assess(
+            "Which optimisation method is described as using a small random group in Table 5.3.1?",
+            [self.candidate(self.table_chunk, rank=1)],
+        )
+
+        self.assertTrue(result["sufficient"], result["missing_information"])
+        self.assertIn("table-5.3.1", result["selected_evidence_ids"])
+
+    def test_table_formula_question_uses_named_table_evidence(self):
+        table = {
+            **self.table_chunk,
+            "element_id": "table-5.3.2",
+            "label": "5.3.2",
+            "content": (
+                "Table 5.3.2. Classification measures. Measure | Calculation. "
+                "Precision | TP / (TP + FP)."
+            ),
+            "source_linkage": {
+                "source_element_ids": ["table-5.3.2"],
+                "source_table_ids": [],
+            },
+        }
+        validator = EvidenceSufficiencyValidator(
+            {"page_count": 48, "chunks": [table]},
+            {
+                "table-5.3.2": {
+                    "element_id": "table-5.3.2",
+                    "label": "5.3.2",
+                    "page_number": 26,
+                    "section": {
+                        "number": "5.3",
+                        "title": "Classification Metrics",
+                    },
+                }
+            },
+        )
+
+        result = validator.assess(
+            "What formula does Table 5.3.2 give for precision?",
+            [self.candidate(table, rank=1)],
+        )
+
+        self.assertTrue(result["sufficient"], result["missing_information"])
+        self.assertIn("table-5.3.2", result["selected_evidence_ids"])
+
+    def test_house_price_calculation_ignores_action_verb_as_evidence(self):
+        result = self.validator.assess(
+            "Calculate the house price for a 70 m2 house aged 5 years.",
+            [self.candidate(self.formula_chunk, rank=1)],
+        )
+
+        self.assertTrue(result["sufficient"], result["missing_information"])
+        self.assertIn("formula-3.1.1", result["selected_evidence_ids"])
+
     def test_selected_canonical_source_with_invalid_page_is_rejected(self):
         self.canonical_elements["figure-7.1.1"]["page_number"] = 0
 

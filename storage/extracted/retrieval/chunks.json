@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_pdf": "C:\\Users\\USER\\Downloads\\Machine_Learning_Essentials.pdf",
+  "source_pdf": "Machine_Learning_Essentials.pdf",
   "page_count": 48,
   "chunk_count": 91,
   "token_count_method": "Approximate regex token count; target 500, maximum 600 where paragraph boundaries allow.",

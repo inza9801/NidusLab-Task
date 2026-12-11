@@ -18,6 +18,15 @@ _CALCULATION_INTENT = re.compile(
     r"\b(?:calculate|compute|estimate|predict|prediction|how much)\b",
     re.IGNORECASE,
 )
+_CALCULATION_EXPLANATION = re.compile(
+    r"\b(?:what|which)\s+(?:does|do)\b.+"
+    r"\b(?:calculate|compute|measure|represent)\s*[?.!]*$",
+    re.IGNORECASE,
+)
+_SOURCE_LABEL = re.compile(
+    r"\b(?:figure|table|formula)\s+\d+(?:\.\d+)+\b",
+    re.IGNORECASE,
+)
 _VALUE_PATTERN = re.compile(r"\s*([+\-−–]?\d+(?:\.\d+)?)\s*(.*?)\s*")
 
 
@@ -61,9 +70,14 @@ def is_calculation_request(question: str) -> bool:
     """Identify calculation requests that must not be handed to free-form generation."""
     if is_house_price_calculation(question):
         return True
+    if _CALCULATION_EXPLANATION.search(question.strip()):
+        return False
     if _CALCULATION_INTENT.search(question):
         return True
-    has_numeric_input = bool(re.search(r"(?<![\w.])\d+(?:\.\d+)?", question))
+    question_without_labels = _SOURCE_LABEL.sub(" ", question)
+    has_numeric_input = bool(
+        re.search(r"(?<![\w.])\d+(?:\.\d+)?", question_without_labels)
+    )
     names_formula = bool(
         re.search(
             r"\b(?:sigmoid|bayes|accuracy|precision|recall|specificity|f1|"

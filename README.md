@@ -1,22 +1,112 @@
-# NidusLab PDF Chatbot — Milestones 1–5
+# NidusLab PDF Chatbot
+
+A local PDF-grounded chatbot with hybrid retrieval, table/figure/formula
+evidence, conversation history, and a React PDF source viewer.
+
+## Ready-to-run setup (Windows PowerShell)
+
+The repository includes the prepared extraction data, 91 retrieval chunks,
+BM25 corpus, Chroma vector index, and the source PDF
+`Machine_Learning_Essentials.pdf` in the project root. A normal setup does not
+need to rerun PDF extraction or index-building scripts. The UI loads that
+project-local PDF by default; set `PDF_PATH` only if you want to use another
+copy.
+
+### Prerequisites
+
+- Git
+- Python 3.10 or newer ([downloads](https://www.python.org/downloads/))
+- Node.js 20.19+ or 22.12+ ([downloads](https://nodejs.org/en/download))
+- Ollama installed locally ([Windows installer](https://ollama.com/download/windows))
+
+### 1. Clone and install the backend
+
+```powershell
+git clone https://github.com/inza9801/NidusLab-Task.git
+Set-Location .\NidusLab-Task
+
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -e .
+```
+
+### 2. Install the local Ollama models
+
+The application uses Ollama for chat and query embeddings:
+
+```powershell
+ollama pull qwen2.5:3b
+ollama pull nomic-embed-text:v1.5
+```
+
+If Ollama is not already running as a service, start it in another terminal
+with `ollama serve`.
+
+### 3. Start the API
+
+Run this from the repository root. The bundled project-root PDF is loaded by
+default. Set `PDF_PATH` only to override it.
+
+```powershell
+$env:OLLAMA_BASE_URL = "http://localhost:11434"
+$env:CHAT_MODEL = "qwen2.5:3b"
+$env:EMBEDDING_MODEL = "nomic-embed-text:v1.5"
+# Optional override:
+# $env:PDF_PATH = "C:\path\to\another-copy.pdf"
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+The application reads configuration from process environment variables;
+`.env.example` documents supported values but is not automatically loaded.
+The default storage paths point to the prepared assets under `storage/`.
+
+### 4. Start the frontend
+
+Open a second terminal at the repository root:
+
+```powershell
+Set-Location .\frontend
+npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:5173>. Vite proxies API requests to the backend at
+`http://127.0.0.1:8000`.
+
+### Tests
+
+Keep the tests in the repository; they are not needed to run the app but are
+useful when changing it:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+Set-Location .\frontend
+npm ci
+npm test
+npm run build
+```
+
+### Storage and rebuilds
+
+Keep `storage/extracted/`, `storage/bm25_index/`, and `storage/vector_index/`
+in the repository: they are required for out-of-the-box retrieval. The local
+SQLite chat-history database is ignored and is created automatically. The
+`scripts/` directory and retrieval chunk database are also kept. Do not run
+the extraction or index-building scripts for a normal clone; rerun them only
+when intentionally replacing or regenerating the source corpus. See
+[AI_PROMPTS.md](AI_PROMPTS.md) for the project prompts and
+[TEST_REPORT.md](TEST_REPORT.md) for evaluation details.
+
+## Data preparation and milestone history
 
 Milestone 1 sets up the project folders and Python environment. Milestone 2
 provides a read-only structural inspection of the source PDF. Milestone 3
 extracts canonical text blocks and attaches a heuristic heading hierarchy.
-No chatbot functionality is included yet.
+These commands are only needed when rebuilding the prepared storage assets.
 
-## Windows PowerShell setup
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pip install -e .
-python -c "import pymupdf, pdfplumber; print('PDF inspection dependencies imported successfully')"
-```
-
-Copy `.env.example` to `.env` and set `PDF_PATH`, or pass the PDF path directly.
-Run the inspection from the repository root:
+Run a structural inspection from the repository root:
 
 ```powershell
 python .\scripts\inspect_pdf.py --pdf "C:\path\to\Machine_Learning_Essentials.pdf"
@@ -35,12 +125,7 @@ python .\scripts\extract_structured_text.py
 
 The canonical page/element data is written to
 `storage/extracted/canonical_text.json`; the heading decisions and limitations
-are summarized in `storage/extracted/structured_text_summary.md`. Run the
-focused standard-library tests with:
-
-```powershell
-python -m unittest discover -s tests -v
-```
+are summarized in `storage/extracted/structured_text_summary.md`.
 
 ## Milestone 4 — table extraction
 
@@ -135,10 +220,13 @@ not create embeddings, ChromaDB, BM25 indexes, API routes, or a frontend.
 
 ## Milestone 8 — embeddings and persistent ChromaDB
 
-After Milestone 7 passes validation, build the local ChromaDB index explicitly:
+The prepared ChromaDB index is included for a normal clone. Only rebuild it
+after intentionally changing the retrieval chunks. Provide the local source
+PDF path explicitly:
 
 ```powershell
-python .\scripts\build_vector_index.py
+$sourcePdf = "C:\path\to\Machine_Learning_Essentials.pdf"
+python .\scripts\build_vector_index.py --source-pdf $sourcePdf
 ```
 
 The command checks the retrieval validation report, embeds chunks with the
@@ -151,7 +239,7 @@ is reopened without re-embedding documents. If its inputs changed, the command
 stops and asks for an explicit rebuild:
 
 ```powershell
-python .\scripts\build_vector_index.py --rebuild
+python .\scripts\build_vector_index.py --source-pdf $sourcePdf --rebuild
 ```
 
 Configure `EMBEDDING_MODEL`, `OLLAMA_BASE_URL`, `CHROMA_PERSIST_DIR`, and
@@ -325,3 +413,50 @@ rotation.
 Run frontend checks from `frontend` with `npm run build` and `npm test`.
 
 The virtual environment is local and is excluded from Git.
+
+## Milestone 15 — submission, evaluation, and processing feedback
+
+The public `POST /ask` contract remains unchanged and uses the normal JSON
+response. Conversation requests remain non-streaming: retrieval and evidence
+validation finish before an answer is returned, and the completed answer plus
+sources are persisted in SQLite. This repository does not add a separate
+streaming endpoint.
+
+While a request is pending, the React chat shows a clear animated processing
+indicator and stage text: retrieval, evidence validation, then grounded response
+generation. The status remains visible for the entire request and also reports
+errors or success.
+
+Run the 20-case local evaluation with both Ollama and the persisted indexes
+available:
+
+```powershell
+python .\scripts\evaluate_application.py
+```
+
+Retrieval documents now include source type, labels, section, and modality
+context; BM25 also expands table/figure/formula terminology. If rebuilding
+these tuned indexes from canonical chunks, run:
+
+```powershell
+$sourcePdf = "C:\path\to\Machine_Learning_Essentials.pdf"
+python .\scripts\build_vector_index.py --source-pdf $sourcePdf --rebuild
+python .\scripts\build_bm25_index.py
+```
+
+The runner writes `storage/evaluation_results.json`. It records the question,
+category, expected and actual answers/sources, source and answer correctness,
+abstention correctness, pass/fail, recall-at-5 hits, and latency. It calculates
+measures only for completed cases; no benchmark result should be copied without
+the JSON report produced by this command. The report defines each metric:
+answer correctness is deterministic expected-fragment/expression matching,
+and `citation_accuracy` is expected-source coverage, not a semantic citation
+precision measure. The 20 curated cases do not establish coverage of all
+possible questions.
+
+Submission documentation:
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — system and data-flow decisions
+- [TEST_REPORT.md](TEST_REPORT.md) — reproducible test/evaluation procedure
+- [AI_USAGE.md](AI_USAGE.md) — model and AI assistance disclosure
+- [AI_PROMPTS.md](AI_PROMPTS.md) — user prompts used during the project

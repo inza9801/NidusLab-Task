@@ -17,10 +17,15 @@ from ai_engine.vector_index import (
 )
 
 
-TOKENIZER_VERSION = 1
+TOKENIZER_VERSION = 2
 CORPUS_SCHEMA_VERSION = 1
 DEFAULT_RRF_K = 60
 TOKEN_PATTERN = re.compile(r"[\w]+(?:[./-][\w]+)*", re.UNICODE)
+SEARCH_HINTS = {
+    "table": "tabular grid rows columns headers cells values entries comparisons method uses described",
+    "figure": "visual illustration illustrate illustrates diagram chart plot graph shows shown depicts labels axes branches relationships outcomes",
+    "formula": "mathematical equation variables definitions assumptions worked example calculate calculates calculation compute solve predict",
+}
 
 
 @dataclass(frozen=True)
@@ -53,6 +58,7 @@ def _chunk_tokens(chunk: dict[str, Any], metadata: dict[str, Any]) -> list[str]:
     searchable_fields = [
         chunk["element_id"],
         chunk["type"],
+        SEARCH_HINTS.get(chunk["type"], ""),
         metadata["section"],
         chunk["label"],
         *source_ids,

@@ -13,8 +13,25 @@ from typing import Any
 import chromadb
 
 
-MANIFEST_VERSION = 1
+MANIFEST_VERSION = 2
+EMBEDDING_DOCUMENT_VERSION = 2
 DEFAULT_EMBEDDING_BATCH_SIZE = 32
+EMBEDDING_SEARCH_HINTS = {
+    "table": (
+        "Table grid; tabular data with rows, columns, headers, cells, and values. "
+        "Questions may ask about entries, comparisons, or calculations from a table."
+    ),
+    "figure": (
+        "Figure visual; illustration, diagram, chart, plot, or graph. "
+        "Questions may ask what it shows, depicts, illustrates, labels, axes, "
+        "branches, relationships, conditions, or outcomes."
+    ),
+    "formula": (
+        "Mathematical formula or equation with variables, definitions, "
+        "assumptions, and worked examples. Questions may ask to explain, "
+        "calculate, compute, solve, or predict using it."
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -149,6 +166,22 @@ def chunk_metadata(chunk: dict[str, Any], document_id: str) -> dict[str, Any]:
     }
 
 
+def _embedding_document(chunk: dict[str, Any]) -> str:
+    chunk_type = chunk["type"]
+    section = _section_metadata(chunk.get("section"))
+    label = chunk["label"]
+    lines = [
+        f"Source type: {chunk_type}.",
+        f"Source label: {label}.",
+        f"Section: {section}.",
+    ]
+    search_hints = EMBEDDING_SEARCH_HINTS.get(chunk_type)
+    if search_hints:
+        lines.append(search_hints)
+    lines.append(chunk["content"])
+    return "\n\n".join(lines)
+
+
 def _manifest_identity(
     chunks_document: dict[str, Any],
     chunks_path: Path,
@@ -161,13 +194,14 @@ def _manifest_identity(
         raise ValueError("Retrieval chunks have no schema_version.")
     return {
         "manifest_version": MANIFEST_VERSION,
-        "source_pdf": str(source_pdf.resolve()),
+        "source_pdf": source_pdf.name,
         "source_pdf_sha256": _sha256_file(source_pdf),
         "chunks_sha256": _sha256_file(chunks_path),
         "chunk_schema_version": chunks_document["schema_version"],
         "extraction_schema_versions": extraction_versions,
         "chunk_count": len(chunks_document["chunks"]),
         "embedding_model": embedding_model,
+        "embedding_document_version": EMBEDDING_DOCUMENT_VERSION,
         "collection_name": collection_name,
         "document_id": source_pdf.stem,
     }
@@ -304,7 +338,7 @@ def build_or_reuse_index(
             raise ValueError(f"Chunk {chunk_id!r} has empty content.")
         seen_ids.add(chunk_id)
         ids.append(chunk_id)
-        documents.append(content)
+        documents.append(_embedding_document(chunk))
         metadatas.append(chunk_metadata(chunk, identity["document_id"]))
 
     embeddings = _embed_in_batches(
